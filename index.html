@@ -212,19 +212,206 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   :root:not([data-theme="light"]) .theme-toggle .i-sun{display:block}
   :root:not([data-theme="light"]) .theme-toggle .i-moon{display:none}
 }
+
+  #fla-app {
+    --green:#14532d; --green2:#16a34a; --green3:#15803d;
+    --bg:#f2f5f4; --card:#ffffff; --line:#dde5e1; --txt:#22302c; --dim:#5b6b65; --faint:#9aa8a2;
+    --blue:#2563eb; --orange:#ea580c; --teal:#0d9488; --red:#b91c1c;
+    --shadow:0 1px 4px rgba(0,0,0,.06);
+  }
+  #fla-app * { margin:0; padding:0; box-sizing:border-box; }
+  #fla-app { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--txt);  -webkit-font-smoothing:antialiased; }
+  #fla-app header { background:var(--green); color:#fff; padding:14px 20px; }
+  #fla-app header h1 { font-size:20px; }
+  #fla-app header p { font-size:12px; opacity:.82; margin-top:2px; }
+  #fla-app nav { position:sticky; top:0; z-index:10; display:flex; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  #fla-app nav button { flex:0 0 auto; padding:12px 18px; border:none; background:none; font-size:15px; color:var(--dim); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  #fla-app nav button.on { color:var(--green); font-weight:bold; border-bottom-color:var(--green2); }
+  #fla-app main { max-width:760px; margin:0 auto; padding:16px 14px 40px; }
+  #fla-app .card { background:var(--card); border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
+  #fla-app .card h2 { font-size:16px; color:var(--green); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  #fla-app .card h2 .sub { font-size:12px; color:var(--faint); font-weight:normal; }
+  #fla-app label { display:block; font-size:13px; color:var(--dim); margin:10px 0 4px; }
+  #fla-app input,
+  #fla-app select { width:100%; min-width:0; max-width:100%; padding:10px 10px; border:1px solid #cfd9d4; border-radius:8px; font-size:15px; background:#fbfdfc; color:var(--txt); }
+  #fla-app input[type="date"] { -webkit-appearance:none; appearance:none; text-align:left; min-height:42px; }
+  #fla-app input:focus,
+  #fla-app select:focus { outline:2px solid rgba(22,163,74,.35); border-color:var(--green2); }
+  #fla-app .row { display:flex; gap:10px; }
+  #fla-app .row > div { flex:1; min-width:0; }
+  #fla-app .row.macros > div { flex:1 1 0; }
+  #fla-app .btn { display:inline-block; width:100%; margin-top:14px; padding:11px 0; background:var(--green2); color:#fff; border:none; border-radius:9px; font-size:15px; cursor:pointer; font-weight:600; }
+  #fla-app .btn:active { background:var(--green3); }
+  #fla-app .btn.ghost { background:#fff; color:var(--green); border:1px solid var(--green2); }
+  #fla-app .btn.sm { width:auto; margin:0; padding:6px 12px; font-size:13px; border-radius:7px; }
+  #fla-app .btn.dark { background:var(--green); }
+  #fla-app .result { margin-top:14px; display:none; }
+  #fla-app .big { text-align:center; padding:14px; background:#f0fdf4; border-radius:10px; margin-bottom:10px; }
+  #fla-app .big .num { font-size:30px; font-weight:bold; color:var(--green); }
+  #fla-app .big .lab { font-size:13px; color:var(--dim); margin-top:2px; }
+  #fla-app .grid { display:flex; flex-wrap:wrap; gap:8px; }
+  #fla-app .grid .cell { flex:1 1 45%; background:#f7faf8; border-radius:10px; padding:10px; text-align:center; }
+  #fla-app .cell .num { font-size:18px; font-weight:bold; color:var(--txt); }
+  #fla-app .cell .lab { font-size:12px; color:var(--dim); margin-top:2px; }
+  #fla-app .err { color:var(--red); font-size:13px; margin-top:8px; display:none; }
+  #fla-app table { width:100%; border-collapse:collapse; font-size:14px; }
+  #fla-app th,
+  #fla-app td { padding:8px 6px; border-bottom:1px solid #eef2f0; text-align:left; vertical-align:middle; }
+  #fla-app th { color:var(--dim); font-weight:normal; font-size:13px; white-space:nowrap; }
+  #fla-app .del { color:var(--red); cursor:pointer; border:none; background:none; font-size:13px; padding:2px 4px; white-space:nowrap; }
+  #fla-app .empty { color:var(--faint); font-size:13px; text-align:center; padding:14px 0; }
+  #fla-app .hint { font-size:12px; color:var(--faint); margin-top:10px; line-height:1.7; }
+  #fla-app .gap-pos { color:var(--green2); } #fla-app .gap-neg { color:var(--red); }
+  #fla-app .verdict { border-radius:12px; padding:14px; margin-bottom:12px; text-align:center; }
+  #fla-app .verdict .vlab { font-size:22px; font-weight:800; line-height:1.3; }
+  #fla-app .verdict .vsub { font-size:12.5px; margin-top:5px; opacity:.9; line-height:1.6; }
+  #fla-app footer { text-align:center; font-size:12px; color:var(--faint); padding:10px 0 26px; line-height:1.8; }
+  /* 进度条 */
+  #fla-app .macro { margin:10px 0; }
+  #fla-app .macro .mhead { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+  #fla-app .macro .mhead b { font-weight:600; }
+  #fla-app .track { height:10px; background:#eef2f0; border-radius:999px; overflow:hidden; }
+  #fla-app .fill { height:100%; border-radius:999px; transition:width .3s; }
+  #fla-app .fill.p { background:var(--green2); } #fla-app .fill.c { background:var(--blue); } #fla-app .fill.f { background:var(--orange); } #fla-app .fill.fib { background:var(--teal); }
+  /* 食物库 / 动作库 chips */
+  #fla-app .libgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:8px; margin-top:8px; }
+  #fla-app .libbtn { text-align:left; background:#f7faf8; border:1px solid var(--line); border-radius:10px; padding:9px 11px; cursor:pointer; font-size:13px; line-height:1.4; }
+  #fla-app .libbtn:hover { border-color:var(--green2); background:#f0fdf4; }
+  #fla-app .libbtn b { display:block; font-size:13px; color:var(--txt); }
+  #fla-app .libbtn span { font-size:11.5px; color:var(--faint); }
+  /* 部位恢复图 */
+  #fla-app .bodywrap { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+  #fla-app .bodyfig { flex:1 1 200px; min-width:180px; text-align:center; }
+  #fla-app .bodyfig svg { width:100%; max-width:230px; height:auto; }
+  #fla-app .bp { cursor:pointer; transition:opacity .15s; }
+  #fla-app .bp:hover { opacity:.8; }
+  #fla-app .bp.sel { stroke:var(--green); stroke-width:2.5; }
+  #fla-app .bodytoggle { display:flex; gap:8px; justify-content:center; margin-bottom:6px; }
+  #fla-app .bodytoggle button { padding:6px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:13px; cursor:pointer; color:var(--dim); }
+  #fla-app .bodytoggle button.on { background:var(--green); color:#fff; border-color:var(--green); }
+  #fla-app .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  #fla-app .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--dim); }
+  #fla-app .chip.on { border-color:var(--green2); background:#f0fdf4; color:var(--green); font-weight:600; }
+  #fla-app .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  #fla-app .partdetail { margin-top:12px; background:#f7faf8; border-radius:10px; padding:12px 14px; font-size:13.5px; line-height:1.8; }
+  #fla-app .partdetail b { color:var(--green); }
+  /* 做组 */
+  #fla-app .setrow { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px; }
+  #fla-app .setrow input { padding:8px; }
+  #fla-app .setrow .rm { border:none; background:none; color:var(--red); font-size:18px; cursor:pointer; padding:4px 8px; }
+  #fla-app .sethead { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; font-size:12px; color:var(--faint); margin-bottom:4px; }
+  #fla-app .chart { width:100%; height:auto; display:block; }
+  #fla-app .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:5px; background:#eef2f0; color:var(--dim); margin-right:4px; }
+  #fla-app .twocol { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #fla-app .datamgmt { display:flex; gap:10px; flex-wrap:wrap; }
+  #fla-app .datamgmt .btn { width:auto; margin-top:0; flex:1 1 130px; }
+  #fla-app .acttable td,
+  #fla-app .acttable th { font-size:13px; }
+  @media (max-width:560px){
+    #fla-app .twocol { grid-template-columns:1fr; }
+    #fla-app .setrow,
+  #fla-app .sethead { grid-template-columns:1fr 1fr 1fr auto; }
+    #fla-app .row.macros { flex-wrap:wrap; }
+    #fla-app .row.macros > div { flex:1 1 46%; }
+    #fla-app main { padding:12px 10px 36px; }
+    #fla-app .card { padding:15px; }
+    #fla-app header { padding:12px 16px; }
+    #fla-app header h1 { font-size:18px; }
+    #fla-app nav button { padding:11px 16px; font-size:14px; }
+  }
+  /* ===== 头部主题切换按钮 ===== */
+  #fla-app .hwrap { max-width:760px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  #fla-app .theme-btn { flex:0 0 auto; width:38px; height:38px; border-radius:10px; cursor:pointer; display:grid; place-items:center;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#fff; transition:background .18s; }
+  #fla-app .theme-btn:hover { background:rgba(255,255,255,.26); }
+  #fla-app .theme-btn svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #fla-app .theme-btn .i-sun { display:none; }
+  /* ===== 深色模式 ===== */
+  :root[data-theme="dark"] #fla-app {
+    --bg:#0f1512; --card:#17201b; --line:#2a3831; --txt:#e6efe9; --dim:#9fb3a8; --faint:#6f8278;
+    --shadow:0 1px 4px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  :root[data-theme="dark"] #fla-app header { background:#0d3b22; border-bottom:1px solid #1f5c38; }
+  :root[data-theme="dark"] #fla-app nav { background:#17201b; border-bottom-color:var(--line); box-shadow:none; }
+  :root[data-theme="dark"] #fla-app nav button.on { color:#4ade80; border-bottom-color:#4ade80; }
+  :root[data-theme="dark"] #fla-app .card h2 { color:#4ade80; }
+  :root[data-theme="dark"] #fla-app input,
+  :root[data-theme="dark"] #fla-app select { background:#101814; border-color:#33433b; color:var(--txt); }
+  :root[data-theme="dark"] #fla-app input::placeholder { color:#5f7268; }
+  :root[data-theme="dark"] #fla-app .btn.ghost { background:transparent; color:#4ade80; border-color:#2f7d4f; }
+  :root[data-theme="dark"] #fla-app .big { background:#122a1d; }
+  :root[data-theme="dark"] #fla-app .big .num { color:#4ade80; }
+  :root[data-theme="dark"] #fla-app .grid .cell { background:#1d2822; }
+  :root[data-theme="dark"] #fla-app th,
+  :root[data-theme="dark"] #fla-app td { border-bottom-color:#26332c; }
+  :root[data-theme="dark"] #fla-app .track { background:#26332c; }
+  :root[data-theme="dark"] #fla-app .libbtn { background:#1d2822; }
+  :root[data-theme="dark"] #fla-app .libbtn:hover { background:#122a1d; border-color:#2f7d4f; }
+  :root[data-theme="dark"] #fla-app .bodytoggle button { background:#1d2822; color:var(--dim); }
+  :root[data-theme="dark"] #fla-app .chip { background:#1d2822; }
+  :root[data-theme="dark"] #fla-app .chip.on { background:#122a1d; color:#4ade80; border-color:#2f7d4f; }
+  :root[data-theme="dark"] #fla-app .partdetail { background:#1d2822; }
+  :root[data-theme="dark"] #fla-app .partdetail b { color:#4ade80; }
+  :root[data-theme="dark"] #fla-app .tag { background:#26332c; color:var(--dim); }
+  :root[data-theme="dark"] #fla-app .theme-btn .i-sun { display:block; }
+  :root[data-theme="dark"] #fla-app .theme-btn .i-moon { display:none; }
+  /* SVG 图表与人体图在深色卡片上的适配 */
+  :root[data-theme="dark"] #fla-app #wChart line,
+  :root[data-theme="dark"] #fla-app #volChart line { stroke:#2a3831; }
+  :root[data-theme="dark"] #fla-app #wChart text,
+  :root[data-theme="dark"] #fla-app #volChart text { fill:#8fa39a; }
+  :root[data-theme="dark"] #fla-app rect[fill="#e6ece9"] { fill:#26332c; }
+  :root[data-theme="dark"] #fla-app path[stroke="#eef2f0"] { stroke:#2a3831; }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) #fla-app .theme-btn .i-sun { display:block; }
+    :root:not([data-theme="light"]) #fla-app .theme-btn .i-moon { display:none; }
+  }
+
+
+/* ===== 内嵌完整应用区（index 单文件版） ===== */
+.app-section{padding:70px 0 74px}
+.app-head{max-width:680px;margin:0 auto 34px;text-align:center}
+.app-head .sub{margin-bottom:0}
+.app-frame{max-width:880px;margin:0 auto;background:var(--bg);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow-md);text-align:left;overflow:visible}
+#fla-app{line-height:1.55;border-radius:18px}
+#fla-app > header{border-radius:17px 17px 0 0}
+#fla-app > header h1{color:#fff}
+#fla-app > nav{position:sticky;top:66px;z-index:30;border-radius:0}
+#fla-app main{max-width:760px}
+#fla-app .btn{white-space:normal;line-height:1.45}
+#fla-app .theme-btn{flex:0 0 auto}
+:root[data-theme="dark"] .app-frame{border-color:#2a3831}
+@media (max-width:600px){
+  .app-section{padding:52px 0 56px}
+  .app-frame{border-radius:15px}
+  #fla-app{border-radius:15px}
+  #fla-app > header{border-radius:14px 14px 0 0}
+  #fla-app > nav{position:static}
+}
+@media (max-width:420px){
+  .nav .wrap{gap:10px}
+  .nav .btn{padding:8px 14px;font-size:13.5px}
+  .logo{font-size:15.5px}
+  .logo small{display:none}
+  .theme-toggle{width:34px;height:34px}
+}
+
 </style>
 </head>
 <body>
 
-<header class="nav">
+<header class="nav" id="top">
   <div class="wrap">
-    <a class="logo" href="index.html">
+    <a class="logo" href="#top">
       <span class="mark">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6"/></svg>
       </span>
       <span>健身日志助手<small>TDEE · 饮食 · 训练 · 体重</small></span>
     </a>
     <nav class="navlinks">
+      <a href="#app">在线使用</a>
       <a href="#features">功能</a>
       <a href="#steps">使用步骤</a>
       <a href="#faq">常见问题</a>
@@ -234,7 +421,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn primary" href="app.html">立即使用</a>
+      <a class="btn primary" href="#app">立即使用</a>
     </div>
   </div>
 </header>
@@ -246,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <h1>吃得明白，练得清楚，<br>看见每天的<em>热量缺口</em></h1>
       <p class="lead">面向<b>所有健身训练者</b>：按身高、体重、年龄算出 TDEE 和营养目标；食物按<b>克数自动换算</b>，力量训练按组记录，当天<b>吃超还是吃少</b>一眼可见，还能按日期回看、画体重曲线。数据只存在你自己的浏览器里。</p>
       <div class="actions">
-        <a class="btn primary" href="app.html">开始记录</a>
+        <a class="btn primary" href="#app">开始记录</a>
         <a class="btn ghost" href="#features">查看功能</a>
       </div>
       <div class="hero-meta">
@@ -257,7 +444,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
 
     <div class="mock" aria-hidden="true">
-      <div class="mock-bar"><i></i><i></i><i></i><span>健身日志助手 · app.html</span></div>
+      <div class="mock-bar"><i></i><i></i><i></i><span>健身日志助手 · 本页直接使用</span></div>
       <div class="mock-body">
         <div class="mock-head"><b>健身日志助手</b><p>算热量 · 记饮食 · 记训练 · 看缺口</p></div>
         <div class="mock-tabs"><span>数据</span><span class="on">饮食</span><span>训练</span><span>体重</span></div>
@@ -324,11 +511,350 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </section>
 
+
+<!-- ===== 内嵌完整应用（功能与 app.html 一致，单文件即用） ===== -->
+<section class="block app-section" id="app">
+  <div class="wrap">
+    <div class="app-head">
+      <div class="kicker">Live Demo · 无需跳转</div>
+      <h2>关键功能，本页直接用</h2>
+      <p class="sub">下面就是完整的健身日志助手：算方案、记饮食（克数换算 / 自定义食物 / 日期回看 / 吃超吃少判定）、记训练、看体重曲线，全部在当前页面完成，记录只保存在你的浏览器里。</p>
+    </div>
+    <div class="app-frame" id="fla-app">
+<header>
+  <div class="hwrap">
+    <div>
+      <h1>健身日志助手</h1>
+      <p>算热量 · 记饮食 · 记训练 · 看缺口</p>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="切换浅色 / 深色背景" title="切换浅色 / 深色">
+      <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav>
+  <button id="tab1" class="on" onclick="show(1)">数据</button>
+  <button id="tab2" onclick="show(2)">饮食</button>
+  <button id="tab3" onclick="show(3)">训练</button>
+  <button id="tab4" onclick="show(4)">体重</button>
+</nav>
+
+<main>
+  <!-- ===== 页面1：我的数据（TDEE） ===== -->
+  <section id="page1">
+    <div class="card">
+      <h2>填写身体信息 <span class="sub">用于估算每日消耗与目标营养</span></h2>
+      <div class="row">
+        <div>
+          <label>性别</label>
+          <select id="sex"><option value="男">男</option><option value="女">女</option></select>
+        </div>
+        <div>
+          <label>年龄（岁）</label>
+          <input id="age" type="number" value="22">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>身高（cm）</label>
+          <input id="height" type="number" value="170">
+        </div>
+        <div>
+          <label>体重（kg）</label>
+          <input id="weight" type="number" value="65">
+        </div>
+      </div>
+      <label>日常活动量</label>
+      <select id="activity">
+        <option value="1.2">久坐（基本不运动）</option>
+        <option value="1.375">轻度活动（每周练 1-3 次）</option>
+        <option value="1.55" selected>中度活动（每周练 3-5 次）</option>
+        <option value="1.725">高度活动（每周练 6-7 次）</option>
+        <option value="1.9">极高活动（体力工作 + 每日训练）</option>
+      </select>
+      <label>我的目标</label>
+      <select id="goal">
+        <option value="cut" selected>减脂（热量下调 20%）</option>
+        <option value="keep">维持体重</option>
+        <option value="gain">增肌（热量上调 10%）</option>
+      </select>
+      <button class="btn" onclick="calc()">计算我的热量方案</button>
+      <p class="err" id="err1">请正确填写：年龄 10-90，身高 100-230cm，体重 30-200kg。</p>
+      <div class="result" id="result1">
+        <div class="big">
+          <div class="num" id="rTdee">--</div>
+          <div class="lab">每日总消耗 TDEE（大卡）</div>
+        </div>
+        <div class="big">
+          <div class="num" id="rTarget">--</div>
+          <div class="lab" id="rTargetLab">建议每日摄入（大卡）</div>
+        </div>
+        <div class="grid">
+          <div class="cell"><div class="num" id="rP">--</div><div class="lab">蛋白质（克）</div></div>
+          <div class="cell"><div class="num" id="rC">--</div><div class="lab">碳水（克）</div></div>
+          <div class="cell"><div class="num" id="rF">--</div><div class="lab">脂肪（克）</div></div>
+          <div class="cell"><div class="num" id="rFiber">25-30</div><div class="lab">膳食纤维（克）</div></div>
+        </div>
+        <p class="hint">基础代谢用 Mifflin-St Jeor 公式估算，再乘活动系数得到 TDEE。减脂时蛋白质按每公斤体重 2 克、增肌 1.8 克，脂肪约 0.8 克/公斤，剩余热量分给碳水。结果仅供参考，不构成医疗或营养处方。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>活动系数怎么选</h2>
+      <table class="acttable">
+        <tr><th>系数</th><th>活动水平</th><th>典型情况</th></tr>
+        <tr><td>1.2</td><td>久坐</td><td>几乎不运动，以坐办公室为主</td></tr>
+        <tr><td>1.375</td><td>轻度活动</td><td>每周训练 1-3 次，或日常步行较多</td></tr>
+        <tr><td>1.55</td><td>中度活动</td><td>每周训练 3-5 次，规律运动</td></tr>
+        <tr><td>1.725</td><td>高度活动</td><td>每周训练 6-7 次，运动量较大</td></tr>
+        <tr><td>1.9</td><td>极高活动</td><td>体力劳动 + 每日高强度训练</td></tr>
+      </table>
+      <p class="hint">目标调整：减脂 = TDEE × 0.8（约 20% 缺口）；维持 = TDEE；增肌 = TDEE × 1.1（约 10% 盈余）。</p>
+    </div>
+
+    <div class="card">
+      <h2>数据管理 <span class="sub">全部保存在本机浏览器</span></h2>
+      <div class="datamgmt">
+        <button class="btn ghost sm" onclick="exportData()">导出备份（JSON）</button>
+        <button class="btn ghost sm" onclick="document.getElementById('importFile').click()">导入备份</button>
+        <button class="btn sm" style="background:#b91c1c" onclick="clearData()">清空全部数据</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(this)">
+      <p class="hint">清理浏览器缓存或站点数据会导致记录丢失，建议定期导出 JSON 备份；换浏览器或换设备时可导入备份恢复。</p>
+    </div>
+  </section>
+
+  <!-- ===== 页面2：饮食 ===== -->
+  <section id="page2" style="display:none">
+    <div class="card">
+      <h2>选择日期 <span class="sub">查看 / 记录任意一天</span></h2>
+      <div class="row">
+        <div style="flex:2"><input id="dietDate" type="date" onchange="setDietDate(this.value)"></div>
+        <div><button class="btn sm" style="width:100%" onclick="setDietDate(today())">今天</button></div>
+        <div><button class="btn sm ghost" style="width:100%" onclick="setDietDate(offsetDay(-1))">昨天</button></div>
+      </div>
+      <p class="hint">下方小结、宏量进度与饮食列表都对应所选日期；“添加饮食”也会记到所选日期。</p>
+    </div>
+    <div class="card">
+      <h2>当日热量小结</h2>
+      <div class="verdict" id="verdict"></div>
+      <div class="grid">
+        <div class="cell"><div class="num" id="sIn">0</div><div class="lab">饮食摄入（大卡）</div></div>
+        <div class="cell"><div class="num" id="sOut">0</div><div class="lab">训练消耗（大卡）</div></div>
+        <div class="cell"><div class="num" id="sTdee">--</div><div class="lab">TDEE（大卡）</div></div>
+        <div class="cell"><div class="num" id="sGap">--</div><div class="lab">今日热量缺口（大卡）</div></div>
+      </div>
+      <p class="hint">热量缺口 = TDEE + 训练消耗 − 饮食摄入。为正代表今天吃得比消耗少（利于减脂）。请先在「数据」页完成计算。</p>
+    </div>
+
+    <div class="card">
+      <h2>当日宏量营养素 <span class="sub">对照数据页目标</span></h2>
+      <div id="macroBox"><div class="empty">完成「数据」页计算后，这里显示蛋白质 / 碳水 / 脂肪 / 膳食纤维进度。</div></div>
+    </div>
+
+    <div class="card">
+      <h2>常用食物库 <span class="sub">点一下自动填入，可再修改</span></h2>
+      <div class="libgrid" id="foodLib"></div>
+    </div>
+
+    <div class="card">
+      <h2>我的自定义食物 <span class="sub">自添加模块</span></h2>
+      <div id="customFoodBox"></div>
+      <p class="hint">在下方“记一笔饮食”填好名称、热量和营养素后点“存入食物库”，就会出现在这里和上方食物库（带“我的”标记），下次一键选用。</p>
+    </div>
+
+    <div class="card">
+      <h2>记一笔饮食 <span class="sub">填克数自动换算热量与营养</span></h2>
+      <label>吃了什么</label>
+      <input id="foodName" type="text" placeholder="例如：卤鸡腿 + 米饭">
+      <div class="row">
+        <div>
+          <label>克数（g）</label>
+          <input id="foodG" type="number" step="1" placeholder="例如 120" oninput="onGramsInput()">
+        </div>
+        <div>
+          <label>热量（大卡）</label>
+          <input id="foodKcal" type="number" placeholder="例如 450" oninput="manualOverride()">
+        </div>
+      </div>
+      <div class="row macros">
+        <div><label>蛋白质（g）</label><input id="foodP" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>碳水（g）</label><input id="foodC" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>脂肪（g）</label><input id="foodF" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>膳食纤维（g）</label><input id="foodFib" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+      </div>
+      <p class="hint" id="baseHint">手动模式：直接填热量与营养素；或从上方食物库点选后按克数自动换算。</p>
+      <div class="row" style="gap:10px">
+        <button class="btn" onclick="addFood()">添加饮食</button>
+        <button class="btn ghost" onclick="saveCustomFood()">存入食物库</button>
+      </div>
+      <p class="err" id="errFood">请填写食物名称，并输入 1-5000 之间的热量。</p>
+      <table id="foodTable"></table>
+    </div>
+  </section>
+
+  <!-- ===== 页面3：训练 ===== -->
+  <section id="page3" style="display:none">
+    <div class="card">
+      <h2>部位恢复状态 <span class="sub">点击人体部位查看恢复时间</span></h2>
+      <div class="bodytoggle">
+        <button id="bfFront" class="on" onclick="switchBody('front')">正面</button>
+        <button id="bfBack" onclick="switchBody('back')">背面</button>
+      </div>
+      <div class="bodywrap">
+        <div class="bodyfig" id="bodyFront">
+          <svg viewBox="0 0 200 330" aria-label="正面人体部位图">
+            <circle cx="100" cy="28" r="17" fill="#dfe7e3" stroke="#b9c6c0" stroke-width="1.5"/>
+            <rect x="93" y="43" width="14" height="10" fill="#dfe7e3"/>
+            <path d="M72,58 C84,52 116,52 128,58 L124,148 C114,156 86,156 76,148 Z" fill="#e6ece9" stroke="#cdd8d2" stroke-width="1.5"/>
+            <circle class="bp" data-part="shoulder" cx="67" cy="62" r="11"/>
+            <circle class="bp" data-part="shoulder" cx="133" cy="62" r="11"/>
+            <ellipse class="bp" data-part="arm" cx="58" cy="96" rx="8" ry="24"/>
+            <ellipse class="bp" data-part="arm" cx="142" cy="96" rx="8" ry="24"/>
+            <ellipse class="bp" data-part="arm" cx="55" cy="138" rx="7" ry="22"/>
+            <ellipse class="bp" data-part="arm" cx="145" cy="138" rx="7" ry="22"/>
+            <ellipse class="bp" data-part="chest" cx="100" cy="80" rx="25" ry="15"/>
+            <text x="100" y="84" text-anchor="middle" font-size="11" fill="#33413c" pointer-events="none">胸</text>
+            <ellipse class="bp" data-part="core" cx="100" cy="124" rx="19" ry="19"/>
+            <text x="100" y="128" text-anchor="middle" font-size="11" fill="#33413c" pointer-events="none">核心</text>
+            <ellipse class="bp" data-part="leg" cx="83" cy="186" rx="10" ry="33"/>
+            <ellipse class="bp" data-part="leg" cx="117" cy="186" rx="10" ry="33"/>
+            <ellipse class="bp" data-part="leg" cx="83" cy="242" rx="8" ry="29"/>
+            <ellipse class="bp" data-part="leg" cx="117" cy="242" rx="8" ry="29"/>
+            <ellipse cx="83" cy="278" rx="11" ry="5" fill="#dfe7e3"/>
+            <ellipse cx="117" cy="278" rx="11" ry="5" fill="#dfe7e3"/>
+          </svg>
+        </div>
+        <div class="bodyfig" id="bodyBack" style="display:none">
+          <svg viewBox="0 0 200 330" aria-label="背面人体部位图">
+            <circle cx="100" cy="28" r="17" fill="#dfe7e3" stroke="#b9c6c0" stroke-width="1.5"/>
+            <rect x="93" y="43" width="14" height="10" fill="#dfe7e3"/>
+            <path d="M72,58 C84,52 116,52 128,58 L124,148 C114,156 86,156 76,148 Z" fill="#e6ece9" stroke="#cdd8d2" stroke-width="1.5"/>
+            <circle class="bp" data-part="shoulder" cx="67" cy="62" r="11"/>
+            <circle class="bp" data-part="shoulder" cx="133" cy="62" r="11"/>
+            <ellipse class="bp" data-part="arm" cx="58" cy="96" rx="8" ry="24"/>
+            <ellipse class="bp" data-part="arm" cx="142" cy="96" rx="8" ry="24"/>
+            <ellipse class="bp" data-part="arm" cx="55" cy="138" rx="7" ry="22"/>
+            <ellipse class="bp" data-part="arm" cx="145" cy="138" rx="7" ry="22"/>
+            <ellipse class="bp" data-part="back" cx="100" cy="92" rx="27" ry="32"/>
+            <text x="100" y="96" text-anchor="middle" font-size="11" fill="#33413c" pointer-events="none">背</text>
+            <ellipse class="bp" data-part="glute" cx="84" cy="158" rx="12" ry="11"/>
+            <ellipse class="bp" data-part="glute" cx="116" cy="158" rx="12" ry="11"/>
+            <text x="100" y="162" text-anchor="middle" font-size="10" fill="#33413c" pointer-events="none">臀</text>
+            <ellipse class="bp" data-part="leg" cx="83" cy="190" rx="10" ry="31"/>
+            <ellipse class="bp" data-part="leg" cx="117" cy="190" rx="10" ry="31"/>
+            <ellipse class="bp" data-part="leg" cx="83" cy="244" rx="8" ry="28"/>
+            <ellipse class="bp" data-part="leg" cx="117" cy="244" rx="8" ry="28"/>
+            <ellipse cx="83" cy="278" rx="11" ry="5" fill="#dfe7e3"/>
+            <ellipse cx="117" cy="278" rx="11" ry="5" fill="#dfe7e3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="chips" id="partChips"></div>
+      <div class="partdetail" id="partDetail"></div>
+      <p class="hint">恢复时间为常见经验值（大肌群 48-72 小时、小肌群约 24-48 小时），实际受训练容量、睡眠、营养和个体差异影响，仅作安排参考。</p>
+    </div>
+
+    <div class="card">
+      <h2>记一次力量训练 <span class="sub">重量 / 次数 / RIR 做组记录</span></h2>
+      <div class="row">
+        <div style="flex:2">
+          <label>动作</label>
+          <select id="wfMove"></select>
+        </div>
+        <div>
+          <label>目标部位</label>
+          <input id="wfPart" type="text" readonly>
+        </div>
+      </div>
+      <div class="sethead"><span>重量(kg)</span><span>次数</span><span>RIR(可选)</span><span></span></div>
+      <div id="setRows"></div>
+      <button class="btn ghost sm" onclick="addSetRow()" style="margin-top:4px">＋ 加一组</button>
+      <label>备注（可选）</label>
+      <input id="wfNote" type="text" placeholder="例如：状态不错，最后一组力竭">
+      <button class="btn" onclick="saveWorkout()">保存训练</button>
+      <p class="err" id="errWf">请至少填写一组有效的重量或次数。</p>
+
+      <div class="row" style="margin-top:14px">
+        <div style="flex:2">
+          <label>新增自定义动作</label>
+          <input id="newMoveName" type="text" placeholder="例如：悍马机推胸">
+        </div>
+        <div>
+          <label>部位</label>
+          <select id="newMovePart"></select>
+        </div>
+      </div>
+      <button class="btn ghost sm" onclick="addMove()">＋ 加入动作库</button>
+    </div>
+
+    <div class="card">
+      <h2>训练历史与容量曲线</h2>
+      <div id="volChart"></div>
+      <table id="workoutTable"></table>
+    </div>
+
+    <div class="card">
+      <h2>有氧 / 其他训练 <span class="sub">按 MET 估算消耗</span></h2>
+      <label>训练项目（MET 值来自《2024 体力活动汇编》）</label>
+      <select id="exName">
+        <option value="3.5">力量训练（器械/自由重量）MET 3.5</option>
+        <option value="4.3">快走 MET 4.3</option>
+        <option value="7.0">慢跑 MET 7.0</option>
+        <option value="6.8">骑行（中等速度）MET 6.8</option>
+        <option value="6.0">游泳（休闲）MET 6.0</option>
+        <option value="11.0">跳绳 MET 11.0</option>
+        <option value="11.0">HIIT 高强度间歇 MET 11.0</option>
+        <option value="2.5">瑜伽/拉伸 MET 2.5</option>
+      </select>
+      <label>时长（分钟）</label>
+      <input id="exMin" type="number" placeholder="例如 60">
+      <button class="btn" onclick="addEx()">添加训练</button>
+      <p class="err" id="errEx">请输入 1-600 之间的训练分钟数。</p>
+      <p class="hint">消耗估算公式：大卡 ≈ MET × 体重(kg) × 小时数。</p>
+      <table id="exTable"></table>
+    </div>
+  </section>
+
+  <!-- ===== 页面4：体重 ===== -->
+  <section id="page4" style="display:none">
+    <div class="card">
+      <h2>记录今天的体重</h2>
+      <div class="row">
+        <div>
+          <label>日期</label>
+          <input id="wDate" type="date">
+        </div>
+        <div>
+          <label>体重（kg）</label>
+          <input id="wKg" type="number" step="0.1" placeholder="例如 65.5">
+        </div>
+      </div>
+      <button class="btn" onclick="addWeight()">保存体重</button>
+      <p class="err" id="errW">请选择日期，并输入 30-200 之间的体重。</p>
+      <p class="hint" id="wTrend"></p>
+    </div>
+    <div class="card">
+      <h2>体重趋势图</h2>
+      <div id="wChart"></div>
+    </div>
+    <div class="card">
+      <h2>历史记录</h2>
+      <table id="wTable"></table>
+    </div>
+  </section>
+</main>
+    </div>
+  </div>
+</section>
+
 <section class="block soft" id="steps">
   <div class="wrap">
     <div class="kicker">Steps</div>
     <h2>三步开始使用</h2>
-    <p class="sub">不用安装 Node、不用配数据库，把文件夹放到电脑上，双击 index.html 就能打开。</p>
+    <p class="sub">不用安装 Node、不用配数据库，双击 index.html 用浏览器打开，往下滑就能直接使用全部功能。</p>
     <div class="steps">
       <div class="step">
         <h3>填身体信息，算出方案</h3>
@@ -355,7 +881,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     <div class="faq" style="text-align:left">
       <details open>
         <summary>本地怎么运行？</summary>
-        <p>双击 index.html，用 Chrome 或 Edge 打开即可，不需要安装任何软件；进入页面后点“开始记录”使用应用本体 app.html。也可以在文件夹里运行 <code>python -m http.server 8000</code> 后访问本地地址。</p>
+        <p>双击 index.html，用 Chrome 或 Edge 打开即可，不需要安装任何软件；落地页下方“在线使用”区域就是完整应用，所有功能在同一页面完成，无需跳转其他文件。也可以在文件夹里运行 <code>python -m http.server 8000</code> 后访问本地地址。</p>
       </details>
       <details>
         <summary>数据存在哪里？会上传吗？</summary>
@@ -383,7 +909,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <h2>先算清楚，再开始记</h2>
       <p>不用等计划完美。填一次身高体重，记一周饮食和训练，你就知道自己每天到底吃超还是吃少。</p>
       <div class="actions">
-        <a class="btn primary" href="app.html">算我的 TDEE</a>
+        <a class="btn primary" href="#app">算我的 TDEE</a>
         <a class="btn ghost" href="#steps">查看使用步骤</a>
       </div>
     </div>
@@ -397,6 +923,532 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </footer>
 
+<script>
+/* ================= 数据层 ================= */
+var KEY = 'liftlog_simple_v1';
+var db = load();
+
+function load() {
+  try {
+    var s = localStorage.getItem(KEY);
+    if (s) { var d = JSON.parse(s); if (d && typeof d === 'object') return d; }
+  } catch (e) {}
+  return { profile: null, foods: [], exercises: [], weights: [], workouts: [], customMoves: [], customFoods: [], recovery: {} };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+function today() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function nowHM() {
+  var d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+function fmtDate(ts) {
+  var d = new Date(ts);
+  return (d.getMonth()+1) + '-' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+function $(id) { return document.getElementById(id); }
+function n(v) { var x = parseFloat(v); return isNaN(x) ? 0 : x; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var _toastTimer = null;
+function toast(msg) {
+  var t = $('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86%;text-align:center';
+    document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function(){ t.style.opacity = '0'; }, 1800);
+}
+
+/* ================= 静态库 ================= */
+var PART_HOURS = { chest:48, back:72, shoulder:48, arm:48, leg:72, glute:48, core:24 };
+var PART_NAME = { chest:'胸', back:'背', shoulder:'肩', arm:'手臂', leg:'腿', glute:'臀', core:'核心' };
+var PART_ORDER = ['chest','back','shoulder','arm','leg','glute','core'];
+
+var MOVE_LIB = [
+  {name:'杠铃卧推', part:'chest'}, {name:'哑铃卧推', part:'chest'}, {name:'俯卧撑', part:'chest'}, {name:'双杠臂屈伸', part:'chest'},
+  {name:'引体向上', part:'back'}, {name:'高位下拉', part:'back'}, {name:'杠铃划船', part:'back'}, {name:'坐姿划船', part:'back'},
+  {name:'哑铃肩推', part:'shoulder'}, {name:'杠铃推举', part:'shoulder'}, {name:'侧平举', part:'shoulder'}, {name:'面拉', part:'shoulder'},
+  {name:'杠铃弯举', part:'arm'}, {name:'绳索下压', part:'arm'}, {name:'哑铃锤式弯举', part:'arm'},
+  {name:'杠铃深蹲', part:'leg'}, {name:'硬拉', part:'leg'}, {name:'腿举', part:'leg'}, {name:'箭步蹲', part:'leg'},
+  {name:'臀桥', part:'glute'}, {name:'髋外展', part:'glute'},
+  {name:'平板支撑', part:'core'}, {name:'卷腹', part:'core'}
+];
+
+var FOOD_LIB = [
+  {name:'卤鸡腿', g:120, kcal:210, p:22, c:2, f:13, fib:0},
+  {name:'米饭(熟)', g:150, kcal:174, p:3.6, c:38, f:0.4, fib:1},
+  {name:'馒头', g:100, kcal:223, p:7, c:47, f:1.1, fib:1.5},
+  {name:'鸡蛋', g:50, kcal:70, p:6.3, c:0.6, f:5, fib:0},
+  {name:'鸡胸肉(生)', g:100, kcal:110, p:23, c:0, f:1.2, fib:0},
+  {name:'牛奶', g:250, kcal:150, p:8, c:12, f:8, fib:0},
+  {name:'无糖酸奶', g:150, kcal:100, p:9, c:6, f:4, fib:0},
+  {name:'香蕉', g:120, kcal:90, p:1.1, c:23, f:0.3, fib:2.6},
+  {name:'燕麦(干)', g:40, kcal:150, p:5, c:27, f:3, fib:4},
+  {name:'西兰花', g:100, kcal:34, p:2.8, c:7, f:0.4, fib:2.6},
+  {name:'全麦面包', g:35, kcal:75, p:3, c:13, f:1, fib:2},
+  {name:'卤牛肉', g:100, kcal:250, p:30, c:2, f:13, fib:0},
+  {name:'红薯', g:150, kcal:130, p:2, c:30, f:0.2, fib:3.9},
+  {name:'兰州拉面', g:500, kcal:550, p:25, c:70, f:18, fib:3},
+  {name:'全麦意面(熟)', g:100, kcal:158, p:6, c:31, f:1, fib:3}
+];
+
+/* ================= 页签切换 ================= */
+function show(n) {
+  for (var i = 1; i <= 4; i++) {
+    $('page'+i).style.display = (i === n) ? '' : 'none';
+    $('tab'+i).className = (i === n) ? 'on' : '';
+  }
+  if (n === 2) renderDiet();
+  if (n === 3) renderTraining();
+  if (n === 4) renderWeights();
+}
+
+/* ================= 页面1：TDEE ================= */
+function calc() {
+  var age = +$('age').value, h = +$('height').value, w = +$('weight').value;
+  var ok = age >= 10 && age <= 90 && h >= 100 && h <= 230 && w >= 30 && w <= 200;
+  $('err1').style.display = ok ? 'none' : 'block';
+  if (!ok) { $('result1').style.display = 'none'; return; }
+
+  var sex = $('sex').value;
+  var bmr = 10*w + 6.25*h - 5*age + (sex === '男' ? 5 : -161);
+  var tdee = Math.round(bmr * +$('activity').value);
+  var goal = $('goal').value;
+  var target = goal === 'cut' ? Math.round(tdee*0.8) : goal === 'gain' ? Math.round(tdee*1.1) : tdee;
+  var protein = Math.round(w * (goal === 'cut' ? 2.0 : 1.8));
+  var fat = Math.round(w * 0.8);
+  var carbs = Math.max(0, Math.round((target - protein*4 - fat*9) / 4));
+  var fiber = 28;
+
+  db.profile = { sex:sex, age:age, height:h, weight:w, activity:$('activity').value, goal:goal,
+                 tdee:tdee, target:target, protein:protein, carbs:carbs, fat:fat, fiber:fiber };
+  save();
+
+  $('rTdee').textContent = tdee;
+  $('rTarget').textContent = target;
+  $('rTargetLab').textContent = goal === 'cut' ? '减脂建议每日摄入（大卡）' : goal === 'gain' ? '增肌建议每日摄入（大卡）' : '维持建议每日摄入（大卡）';
+  $('rP').textContent = protein;
+  $('rC').textContent = carbs;
+  $('rF').textContent = fat;
+  $('rFiber').textContent = fiber;
+  $('result1').style.display = 'block';
+}
+
+/* ================= 页面2：饮食 ================= */
+var dietDate = today();
+var currentBase = null; // {name, per100:{kcal,p,c,f,fib}}
+
+function offsetDay(n){ var d=new Date(); d.setDate(d.getDate()+n); return todayStr(d); }
+function setDietDate(d){ if(!d) return; dietDate=d; $('dietDate').value=d; renderDiet(); }
+function per100(it){ var g=it.g||100; return { kcal:it.kcal/g*100, p:(it.p||0)/g*100, c:(it.c||0)/g*100, f:(it.f||0)/g*100, fib:(it.fib||0)/g*100 }; }
+function r1(x){ return Math.round(x*10)/10; }
+
+function renderFoodLib() {
+  var all = FOOD_LIB.concat(db.customFoods || []);
+  var html = '';
+  all.forEach(function(f, i) {
+    var m = per100(f);
+    var mine = i >= FOOD_LIB.length ? ' <span class="tag" style="background:#dcfce7;color:#15803d">我的</span>' : '';
+    html += '<button class="libbtn" onclick="fillFoodLib('+i+')"><b>'+esc(f.name)+mine+'</b>'
+      + '<span>每100g '+Math.round(m.kcal)+' kcal · 蛋白'+r1(m.p)+'/碳'+r1(m.c)+'/脂'+r1(m.f)+' · 默认'+(f.g||100)+'g</span></button>';
+  });
+  $('foodLib').innerHTML = html;
+}
+function renderCustomFoods() {
+  var list = db.customFoods || [];
+  if (!list.length) { $('customFoodBox').innerHTML = '<div class="empty">还没有自定义食物，去下方填写后点“存入食物库”。</div>'; return; }
+  var html = '<table><tr><th>名称</th><th>每100g大卡</th><th>默认克数</th><th></th></tr>';
+  list.forEach(function(f, i) {
+    var m = per100(f);
+    html += '<tr><td>'+esc(f.name)+'</td><td>'+Math.round(m.kcal)+'</td><td>'+(f.g||100)+'g</td>'
+      + '<td style="white-space:nowrap"><button class="del" style="color:var(--green2)" onclick="useCustomFood('+i+')">选用</button> <button class="del" onclick="delCustomFood('+i+')">删除</button></td></tr>';
+  });
+  $('customFoodBox').innerHTML = html + '</table>';
+}
+function useCustomFood(i) { fillFoodLib(FOOD_LIB.length + i); }
+function delCustomFood(i) { db.customFoods.splice(i,1); save(); renderDiet(); }
+function fillFoodLib(i) {
+  var all = FOOD_LIB.concat(db.customFoods || []);
+  var f = all[i]; if (!f) return;
+  currentBase = { name:f.name, per100:per100(f) };
+  $('foodName').value = f.name;
+  $('foodG').value = f.g || 100;
+  recomputeFromGrams();
+  updateBaseHint();
+}
+function recomputeFromGrams() {
+  if (!currentBase) return;
+  var g = +$('foodG').value; if (!(g > 0)) return;
+  var k = g/100, m = currentBase.per100;
+  $('foodKcal').value = Math.round(m.kcal*k);
+  $('foodP').value = r1(m.p*k);
+  $('foodC').value = r1(m.c*k);
+  $('foodF').value = r1(m.f*k);
+  $('foodFib').value = r1(m.fib*k);
+}
+function onGramsInput() { recomputeFromGrams(); }
+function manualOverride() { currentBase = null; updateBaseHint(); }
+function updateBaseHint() {
+  $('baseHint').textContent = currentBase
+    ? ('基准：'+currentBase.name+'（每100g '+Math.round(currentBase.per100.kcal)+' kcal）。改克数自动换算热量与营养素；手动改任一数值则切回手动模式。')
+    : '手动模式：直接填热量与营养素；或从上方食物库点选后按克数自动换算。';
+}
+function addFood() {
+  var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
+  var ok = name && kcal >= 1 && kcal <= 5000;
+  $('errFood').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  var g = +$('foodG').value;
+  db.foods.push({ date:dietDate, name:name, grams:(g>0?g:null), kcal:Math.round(kcal),
+    protein:n($('foodP').value), carbs:n($('foodC').value), fat:n($('foodF').value), fiber:n($('foodFib').value) });
+  save();
+  $('foodName').value=''; $('foodG').value=''; $('foodKcal').value=''; $('foodP').value=''; $('foodC').value=''; $('foodF').value=''; $('foodFib').value='';
+  currentBase = null; updateBaseHint();
+  renderDiet();
+}
+function saveCustomFood() {
+  var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
+  if (!name || !(kcal >= 1 && kcal <= 5000)) { $('errFood').style.display='block'; return; }
+  var g = +$('foodG').value; if (!(g > 0)) g = 100;
+  db.customFoods = db.customFoods || [];
+  db.customFoods.push({ name:name, g:g, kcal:Math.round(kcal), p:n($('foodP').value), c:n($('foodC').value), f:n($('foodF').value), fib:n($('foodFib').value) });
+  save(); renderDiet();
+  toast('已存入食物库：'+name+'（默认'+g+'g）');
+}
+function delFood(i) { db.foods.splice(i,1); save(); renderDiet(); }
+
+function macroBar(label, val, target, cls, unit) {
+  var pct = target > 0 ? Math.min(100, val/target*100) : 0;
+  return '<div class="macro"><div class="mhead"><span>'+label+'</span><b>'+val.toFixed(1)+' / '+target+' '+unit+'</b></div>'
+    + '<div class="track"><div class="fill '+cls+'" style="width:'+pct.toFixed(1)+'%"></div></div></div>';
+}
+function renderDiet() {
+  renderFoodLib();
+  renderCustomFoods();
+  var t = dietDate;
+  var foods = db.foods.map(function(f,i){return {f:f,i:i};}).filter(function(x){return x.f.date===t;});
+  var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
+
+  var html = '<tr><th>食物</th><th>克数</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
+  foods.forEach(function(x){
+    var f = x.f;
+    var macro = (f.protein||0)+'/'+(f.carbs||0)+'/'+(f.fat||0);
+    html += '<tr><td>'+esc(f.name)+'</td><td>'+(f.grams?f.grams+'g':'—')+'</td><td>'+f.kcal+'</td><td>'+macro+'</td><td><button class="del" onclick="delFood('+x.i+')">删除</button></td></tr>';
+  });
+  $('foodTable').innerHTML = foods.length ? html : '<tr><td class="empty" colspan="5">该日期还没有饮食记录</td></tr>';
+
+  var sin = foods.reduce(function(s,x){return s+x.f.kcal;},0);
+  var sout = exs.reduce(function(s,x){return s+x.e.kcal;},0);
+  $('sIn').textContent = sin;
+  $('sOut').textContent = sout;
+  if (db.profile) {
+    var gap = db.profile.tdee + sout - sin;
+    $('sTdee').textContent = db.profile.tdee;
+    $('sGap').textContent = (gap > 0 ? '+' : '') + gap;
+    $('sGap').className = 'num ' + (gap >= 0 ? 'gap-pos' : 'gap-neg');
+  } else { $('sTdee').textContent='--'; $('sGap').textContent='--'; }
+
+  // 吃超 / 吃少 判定（对应所选日期）
+  var v = $('verdict');
+  if (!db.profile) {
+    v.style.background = '#f7faf8'; v.style.color = 'var(--dim)';
+    v.innerHTML = '<div class="vlab" style="font-size:15px">先在「数据」页计算 TDEE</div><div class="vsub">计算后这里会显示当天吃超还是吃少。</div>';
+  } else {
+    var burn = db.profile.tdee + sout;
+    var gap2 = burn - sin;
+    var lab, bg, fg;
+    if (gap2 > 0) { lab = '吃少了 · 缺口 +'+gap2+' 大卡'; bg='#f0fdf4'; fg='#15803d'; }
+    else if (gap2 < 0) { lab = '吃超了 · 超出 '+(-gap2)+' 大卡'; bg='#fef2f2'; fg='#b91c1c'; }
+    else { lab = '刚好持平 · 缺口 0 大卡'; bg='#f7faf8'; fg='#5b6b65'; }
+    var tgt = db.profile.target;
+    var vsTarget = sin>tgt ? ('比建议摄入('+tgt+')多 '+(sin-tgt)+' 大卡') : sin<tgt ? ('比建议摄入('+tgt+')少 '+(tgt-sin)+' 大卡') : ('与建议摄入('+tgt+')持平');
+    v.style.background = bg; v.style.color = fg;
+    v.innerHTML = '<div class="vlab">'+lab+'</div><div class="vsub">摄入 '+sin+' / 总消耗 '+burn+'（TDEE '+db.profile.tdee+' + 训练 '+sout+'）<br>'+vsTarget+'</div>';
+  }
+
+  if (db.profile) {
+    var p = foods.reduce(function(s,x){return s+(x.f.protein||0);},0);
+    var c = foods.reduce(function(s,x){return s+(x.f.carbs||0);},0);
+    var f = foods.reduce(function(s,x){return s+(x.f.fat||0);},0);
+    var fib = foods.reduce(function(s,x){return s+(x.f.fiber||0);},0);
+    $('macroBox').innerHTML =
+      macroBar('蛋白质', p, db.profile.protein, 'p', 'g') +
+      macroBar('碳水', c, db.profile.carbs, 'c', 'g') +
+      macroBar('脂肪', f, db.profile.fat, 'f', 'g') +
+      macroBar('膳食纤维', fib, db.profile.fiber || 28, 'fib', 'g');
+  } else {
+    $('macroBox').innerHTML = '<div class="empty">完成「数据」页计算后，这里显示蛋白质 / 碳水 / 脂肪 / 膳食纤维进度。</div>';
+  }
+}
+
+/* ================= 页面3：训练 ================= */
+var selectedPart = 'chest';
+function allMoves() { return MOVE_LIB.concat(db.customMoves || []); }
+
+function renderMoveSelect() {
+  var sel = $('wfMove');
+  var cur = sel.value;
+  sel.innerHTML = allMoves().map(function(m){ return '<option value="'+esc(m.name)+'">'+esc(m.name)+'（'+PART_NAME[m.part]+'）</option>'; }).join('');
+  if (cur) sel.value = cur;
+  syncMovePart();
+}
+function syncMovePart() {
+  var m = allMoves().filter(function(x){return x.name === $('wfMove').value;})[0];
+  $('wfPart').value = m ? PART_NAME[m.part] : '';
+}
+function addMove() {
+  var name = $('newMoveName').value.trim(), part = $('newMovePart').value;
+  if (!name) { toast('请输入动作名称'); return; }
+  if (allMoves().some(function(m){return m.name === name;})) { toast('该动作已存在'); return; }
+  db.customMoves = db.customMoves || [];
+  db.customMoves.push({name:name, part:part});
+  save(); renderMoveSelect();
+  $('wfMove').value = name; syncMovePart();
+  $('newMoveName').value = '';
+}
+
+function addSetRow() {
+  var box = $('setRows');
+  var row = document.createElement('div');
+  row.className = 'setrow';
+  row.innerHTML = '<input class="set-w" type="number" step="0.5" placeholder="重量kg">'
+    + '<input class="set-r" type="number" placeholder="次数">'
+    + '<input class="set-rir" type="number" placeholder="RIR">'
+    + '<button class="rm" onclick="this.parentNode.remove()">×</button>';
+  box.appendChild(row);
+}
+function saveWorkout() {
+  var move = $('wfMove').value;
+  var m = allMoves().filter(function(x){return x.name === move;})[0];
+  var part = m ? m.part : 'core';
+  var rows = Array.prototype.slice.call($('setRows').querySelectorAll('.setrow'));
+  var sets = [];
+  rows.forEach(function(r){
+    var w = n(r.querySelector('.set-w').value), reps = n(r.querySelector('.set-r').value), rir = n(r.querySelector('.set-rir').value);
+    if (w > 0 || reps > 0) sets.push({w:w, r:reps, rir:rir || null});
+  });
+  if (!sets.length) { $('errWf').style.display='block'; return; }
+  $('errWf').style.display='none';
+  var volume = sets.reduce(function(s,x){return s + x.w*x.r;},0);
+  db.workouts = db.workouts || [];
+  db.workouts.push({ id:Date.now(), date:today(), time:nowHM(), move:move, part:part, sets:sets, volume:Math.round(volume), note:$('wfNote').value.trim() });
+  db.recovery = db.recovery || {};
+  db.recovery[part] = Date.now();
+  save();
+  $('wfNote').value = '';
+  $('setRows').innerHTML = ''; addSetRow();
+  renderTraining();
+}
+function delWorkout(i) { db.workouts.splice(i,1); save(); renderTraining(); }
+
+function partStatus(part) {
+  var hours = PART_HOURS[part];
+  var last = db.recovery[part];
+  if (!last) return { key:'none', label:'未训练', color:'#9aa8a2', remain:null, last:null };
+  var elapsedH = (Date.now() - last) / 3600000;
+  if (elapsedH < hours) return { key:'recover', label:'恢复中', color:'#ea580c', remain:Math.ceil(hours-elapsedH), last:last };
+  return { key:'ready', label:'可训练', color:'#16a34a', remain:0, last:last };
+}
+function renderRecovery() {
+  // 人体图上色
+  document.querySelectorAll('.bp').forEach(function(g){
+    var st = partStatus(g.dataset.part);
+    g.setAttribute('fill', st.color);
+    g.setAttribute('fill-opacity', st.key === 'none' ? '0.28' : '0.78');
+    g.classList.toggle('sel', g.dataset.part === selectedPart);
+  });
+  // 部位 chips
+  $('partChips').innerHTML = PART_ORDER.map(function(p){
+    var st = partStatus(p);
+    return '<button class="chip'+(p===selectedPart?' on':'')+'" onclick="selectPart(\''+p+'\')"><span class="dot" style="background:'+st.color+'"></span>'+PART_NAME[p]+' · '+st.label+'</button>';
+  }).join('');
+  // 详情
+  var st = partStatus(selectedPart);
+  var lastTxt = st.last ? fmtDate(st.last) : '暂无训练记录';
+  var statusTxt = st.key === 'recover' ? '恢复中，约还需 '+st.remain+' 小时' : (st.key === 'ready' ? '已恢复，可以安排训练' : '尚未训练，可直接安排');
+  $('partDetail').innerHTML = '<b>'+PART_NAME[selectedPart]+'</b> · 建议恢复 '+PART_HOURS[selectedPart]+' 小时<br>'
+    + '状态：<span style="color:'+st.color+';font-weight:600">'+st.label+'</span>（'+statusTxt+'）<br>上次训练：'+lastTxt;
+}
+function selectPart(p) { selectedPart = p; renderRecovery(); }
+function switchBody(which) {
+  $('bodyFront').style.display = which === 'front' ? '' : 'none';
+  $('bodyBack').style.display = which === 'back' ? '' : 'none';
+  $('bfFront').className = which === 'front' ? 'on' : '';
+  $('bfBack').className = which === 'back' ? 'on' : '';
+}
+
+function renderWorkoutHistory() {
+  var ws = (db.workouts || []).slice().sort(function(a,b){return a.id < b.id ? 1 : -1;});
+  var html = '<tr><th>日期时间</th><th>动作</th><th>做组</th><th>容量(kg)</th><th></th></tr>';
+  ws.forEach(function(w, idx){
+    var setsTxt = w.sets.map(function(s){ return s.r+'次@'+s.w+'kg'+(s.rir ? '(RIR'+s.rir+')' : ''); }).join('，');
+    var realIdx = db.workouts.indexOf(w);
+    html += '<tr><td>'+w.date+' '+w.time+'</td><td>'+esc(w.move)+'</td><td style="font-size:12.5px">'+esc(setsTxt)+'</td><td>'+w.volume+'</td>'
+      + '<td><button class="del" onclick="delWorkout('+realIdx+')">删除</button></td></tr>';
+  });
+  $('workoutTable').innerHTML = ws.length ? html : '<tr><td class="empty" colspan="5">还没有力量训练记录，先在上方记一组</td></tr>';
+  renderVolumeChart();
+}
+function renderVolumeChart() {
+  var days = [];
+  for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate()-i); days.push(todayStr(d)); }
+  var map = {};
+  (db.workouts || []).forEach(function(w){ map[w.date] = (map[w.date]||0) + w.volume; });
+  var vals = days.map(function(d){ return map[d] || 0; });
+  var mx = Math.max.apply(null, vals.concat([1]));
+  var W=340,H=150,padL=36,padR=10,padT=16,padB=24, slot=(W-padL-padR)/14, bw=slot*0.62;
+  var bars = days.map(function(d,i){
+    var x = padL + slot*i + (slot-bw)/2;
+    var h = (H-padT-padB)*vals[i]/mx;
+    var y = H-padB-h;
+    var lab = (i % 2 === 0) ? '<text x="'+(x+bw/2)+'" y="'+(H-7)+'" font-size="8" fill="#9aa8a2" text-anchor="middle">'+d.slice(5)+'</text>' : '';
+    var val = vals[i] ? '<text x="'+(x+bw/2)+'" y="'+(y-3)+'" font-size="8" fill="#5b6b65" text-anchor="middle">'+vals[i]+'</text>' : '';
+    return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(vals[i]?'#16a34a':'#e6ece9')+'"/>'+val+lab;
+  }).join('');
+  $('volChart').innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" class="chart">'+bars+'</svg>'
+    + '<p class="hint" style="margin-top:4px">近 14 天每日训练总容量（重量 × 次数 求和，单位 kg）。</p>';
+}
+function todayStr(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function addEx() {
+  var min = +$('exMin').value;
+  var ok = min >= 1 && min <= 600;
+  $('errEx').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  var sel = $('exName');
+  var met = +sel.value;
+  var name = sel.options[sel.selectedIndex].text.replace(/\s*MET\s*[\d.]+\s*$/, '');
+  var w = db.profile ? db.profile.weight : 65;
+  var kcal = Math.round(met * w * min / 60);
+  db.exercises.push({ date:today(), name:name, min:min, kcal:kcal });
+  save(); $('exMin').value=''; renderTraining();
+}
+function delEx(i) { db.exercises.splice(i,1); save(); renderTraining(); }
+
+function renderTraining() {
+  renderRecovery();
+  renderMoveSelect();
+  renderWorkoutHistory();
+  var t = today();
+  var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
+  var html = '<tr><th>项目</th><th>分钟</th><th>大卡</th><th></th></tr>';
+  exs.forEach(function(x){
+    html += '<tr><td>'+esc(x.e.name)+'</td><td>'+x.e.min+'</td><td>'+x.e.kcal+'</td><td><button class="del" onclick="delEx('+x.i+')">删除</button></td></tr>';
+  });
+  $('exTable').innerHTML = exs.length ? html : '<tr><td class="empty" colspan="4">今天还没有有氧/其他训练记录</td></tr>';
+}
+
+/* ================= 页面4：体重 ================= */
+function addWeight() {
+  var date = $('wDate').value, kg = +$('wKg').value;
+  var ok = date && kg >= 30 && kg <= 200;
+  $('errW').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  db.weights = db.weights.filter(function(x){return x.date !== date;});
+  db.weights.push({ date:date, kg:kg });
+  db.weights.sort(function(a,b){return a.date < b.date ? -1 : 1;});
+  save(); $('wKg').value=''; renderWeights();
+}
+function delWeight(i) { db.weights.splice(i,1); save(); renderWeights(); }
+
+function renderWeightChart() {
+  var ws = db.weights.slice().sort(function(a,b){return a.date < b.date ? -1 : 1;});
+  if (ws.length < 2) { $('wChart').innerHTML = '<div class="empty">记录至少 2 次体重后生成折线图</div>'; return; }
+  var W=340,H=170,padL=38,padR=14,padT=18,padB=30;
+  var kgs = ws.map(function(x){return x.kg;});
+  var mn = Math.min.apply(null,kgs), mx = Math.max.apply(null,kgs);
+  if (mx-mn < 0.5) { mn -= 0.5; mx += 0.5; }
+  function x(i){ return padL + (W-padL-padR) * (ws.length===1 ? 0.5 : i/(ws.length-1)); }
+  function y(v){ return padT + (H-padT-padB) * (1-(v-mn)/(mx-mn)); }
+  var line = ws.map(function(p,i){ return (i?'L':'M')+x(i).toFixed(1)+' '+y(p.kg).toFixed(1); }).join(' ');
+  var dots = ws.map(function(p,i){ return '<circle cx="'+x(i)+'" cy="'+y(p.kg)+'" r="3.6" fill="#16a34a"/>'; }).join('');
+  var labels = ws.map(function(p,i){
+    if (i===0 || i===ws.length-1 || ws.length<=5) return '<text x="'+x(i)+'" y="'+(H-9)+'" font-size="10" fill="#9aa8a2" text-anchor="middle">'+p.date.slice(5)+'</text>';
+    return '';
+  }).join('');
+  var grid = [mn,(mn+mx)/2,mx].map(function(v){
+    return '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eef2f0"/><text x="'+(padL-6)+'" y="'+(y(v)+3)+'" font-size="9" fill="#9aa8a2" text-anchor="end">'+v.toFixed(1)+'</text>';
+  }).join('');
+  $('wChart').innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" class="chart">'+grid+'<path d="'+line+'" fill="none" stroke="#16a34a" stroke-width="2.2"/>'+dots+labels+'</svg>';
+}
+function renderWeights() {
+  var html = '<tr><th>日期</th><th>体重(kg)</th><th></th></tr>';
+  db.weights.forEach(function(x,i){
+    html += '<tr><td>'+x.date+'</td><td>'+x.kg+'</td><td><button class="del" onclick="delWeight('+i+')">删除</button></td></tr>';
+  });
+  $('wTable').innerHTML = db.weights.length ? html : '<tr><td class="empty" colspan="3">还没有体重记录</td></tr>';
+  if (db.weights.length >= 2) {
+    var sorted = db.weights.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    var diff = (sorted[sorted.length-1].kg - sorted[0].kg).toFixed(1);
+    $('wTrend').textContent = '从 ' + sorted[0].date + ' 到现在，体重变化 ' + (diff > 0 ? '+' : '') + diff + ' kg。';
+  } else {
+    $('wTrend').textContent = '记录两天以上体重后，这里会显示变化趋势。';
+  }
+  renderWeightChart();
+}
+
+/* ================= 数据管理 ================= */
+function exportData() {
+  var blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '健身日志助手-备份-' + today() + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+function importData(input) {
+  var file = input.files[0]; if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function() {
+    try {
+      var d = JSON.parse(reader.result);
+      if (!d || typeof d !== 'object' || !Array.isArray(d.foods)) throw new Error('bad');
+      ['foods','exercises','weights','workouts','customMoves','customFoods'].forEach(function(k){ if (!Array.isArray(d[k])) d[k]=[]; });
+      if (!d.recovery || typeof d.recovery !== 'object') d.recovery = {};
+      db = d; save(); location.reload();
+    } catch (e) { toast('导入失败：文件不是有效的备份 JSON'); }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+function clearData() {
+  if (!confirm('确定清空全部记录吗？此操作不可恢复，建议先导出备份。')) return;
+  localStorage.removeItem(KEY);
+  db = load();
+  location.reload();
+}
+
+/* ================= 初始化 ================= */
+(function init(){
+  $('wDate').value = today();
+  $('dietDate').value = today();
+  // 部位下拉
+  $('newMovePart').innerHTML = PART_ORDER.map(function(p){ return '<option value="'+p+'">'+PART_NAME[p]+'</option>'; }).join('');
+  // 人体图点击
+  ['bodyFront','bodyBack'].forEach(function(id){
+    $(id).addEventListener('click', function(e){
+      var g = e.target.closest('.bp');
+      if (g) selectPart(g.dataset.part);
+    });
+  });
+  addSetRow();
+  if (db.profile) {
+    $('sex').value = db.profile.sex;
+    $('age').value = db.profile.age;
+    $('height').value = db.profile.height;
+    $('weight').value = db.profile.weight;
+    $('activity').value = db.profile.activity;
+    $('goal').value = db.profile.goal;
+    calc();
+  }
+  renderDiet();
+  renderTraining();
+  renderWeights();
+})();
+</script>
 <script>
 function toggleTheme(){
   var root=document.documentElement;
