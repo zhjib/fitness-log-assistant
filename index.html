@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <div class="badge"><span class="dot"></span>免登录 · 免安装 · 双击即用</div>
       <h1>算出该吃多少，<br>记下练了多少，<br>看见<em>热量缺口</em>。</h1>
-      <p class="lead">健身日志助手面向所有健身训练者：先按身高、体重、年龄和活动量算出 <b>TDEE</b>，再按减脂或增肌给出蛋白质、碳水、脂肪和膳食纤维的克数；吃了什么、练了什么各记一笔，当天的<b>热量缺口</b>自动算出来，还能记录体重变化。</p>
+      <p class="lead">健身日志助手面向所有健身训练者：先按身高、体重、年龄和活动量算出 <b>TDEE</b>，再按减脂或增肌给出蛋白质、碳水、脂肪和膳食纤维的克数；内置食物库与宏量素进度，力量训练可按重量、次数、RIR 做组记录并查看部位恢复，当天的<b>热量缺口</b>自动算出来，体重变化还有折线图。</p>
       <div class="actions">
         <a class="btn primary" href="app.html">开始记录</a>
         <a class="btn ghost" href="app.html" target="_blank" rel="noopener">在线试用</a>
@@ -220,9 +220,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="strip">
   <div class="wrap">
     <div class="item"><b>TDEE</b><i>自动算每日消耗</i></div>
-    <div class="item"><b>8 个</b><i>常见训练 MET 估算</i></div>
+    <div class="item"><b>23 个</b><i>预设力量动作</i></div>
+    <div class="item"><b>15 种</b><i>常见食物宏量素</i></div>
     <div class="item"><b>0 元</b><i>无需服务器与数据库</i></div>
-    <div class="item"><b>1 个文件</b><i>双击打开即用</i></div>
   </div>
 </div>
 
@@ -239,13 +239,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="fcard">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 18V9M9 18V5M14 18v-7M19 18v-4"/></svg>
-        <h3>饮食记录</h3>
-        <p>记下每餐吃了什么、多少大卡，当天的饮食列表可以随时删除，摄入总量自动汇总到热量小结。</p>
+        <h3>食物库与宏量素</h3>
+        <p>内置 15 种常见食物的热量与蛋白质、碳水、脂肪、膳食纤维，点一下即可填入；当天摄入按目标显示进度条，饮食列表可随时删除并汇总到热量小结。</p>
       </div>
       <div class="fcard">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6"/></svg>
-        <h3>训练消耗估算</h3>
-        <p>内置力量训练、快走、慢跑、骑行、游泳、跳绳、HIIT、瑜伽 8 个常见项目，MET 值取自《2024 成人身体活动 MET 汇编》，填时长即可估算消耗。</p>
+        <h3>力量做组与部位恢复</h3>
+        <p>内置 23 个预设动作，支持记录每组重量、次数与 RIR，自动汇总训练容量；人体图按部位显示恢复状态。另有快走、慢跑、骑行等 8 个有氧项目，按 MET 估算消耗。</p>
       </div>
       <div class="fcard">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
@@ -254,8 +254,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="fcard">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l4-5 4 3 4-7"/></svg>
-        <h3>体重记录与趋势</h3>
-        <p>按日期保存体重，同一天重复记录会覆盖，记录两天以上自动显示变化量，不被单日数字吓到。</p>
+        <h3>体重记录与折线图</h3>
+        <p>按日期保存体重，同一天重复记录会覆盖；自动生成体重趋势折线图并显示区间变化量，不被单日数字吓到。</p>
       </div>
       <div class="fcard">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -278,11 +278,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="step">
         <h3>记录饮食与训练</h3>
-        <p>切到“今日记录”页，添加食物名称和热量；再选择训练项目、填写分钟数，系统自动估算训练消耗。</p>
+        <p>在“饮食”页从食物库点选或手动添加，查看宏量素进度；在“训练”页记录力量做组与部位恢复，或填写有氧时长估算消耗。</p>
       </div>
       <div class="step">
-        <h3>查看缺口与体重</h3>
-        <p>小结区自动显示今日热量缺口；在“体重记录”页按日期保存体重，查看近期变化趋势。</p>
+        <h3>查看缺口与趋势</h3>
+        <p>饮食页顶部自动显示今日热量缺口；在“体重”页按日期保存体重，查看折线图与区间变化，训练页还有近 14 天容量曲线。</p>
       </div>
     </div>
     <div class="note">提示：整个文件夹也可以上传到 GitHub，用 GitHub Pages 直接托管；手机浏览器打开后可“添加到主屏幕”，像 App 一样使用。</div>
@@ -308,11 +308,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </details>
       <details>
         <summary>和完整版有什么区别？</summary>
-        <p>本作品去掉了账号登录、云端同步和训练做组容量记录，只保留 TDEE 计算、饮食记录、训练消耗、热量缺口和体重记录，适合课程结课作业和个人日常使用；完整版支持多设备登录同步与更完整的训练记录。</p>
+        <p>本作品去掉了账号登录、云端同步和 AI 答疑，保留 TDEE 计算、食物库与宏量素、力量做组与部位恢复、有氧消耗、热量缺口、体重曲线和本地备份，适合课程结课作业和个人日常使用；需要多设备云同步时可再升级后端数据库版本。</p>
       </details>
       <details>
         <summary>在线版和本地版数据互通吗？</summary>
-        <p>不互通。在线试用地址的数据保存在在线页面所在浏览器，本地文件夹版本保存在本机浏览器，两者各自独立。</p>
+        <p>不互通。Vercel 在线版的数据保存在访问网站所用浏览器的 localStorage，本地文件夹版本保存在本机浏览器，两者各自独立；清理浏览器站点数据会丢失记录，建议定期用“导出备份”保存 JSON。</p>
       </details>
     </div>
   </div>
