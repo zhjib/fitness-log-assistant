@@ -228,6 +228,12 @@
     </div>
 
     <div class="card">
+      <h2>我的自定义食物 <span class="sub">自添加模块</span></h2>
+      <div id="customFoodBox"></div>
+      <p class="hint">在下方“记一笔饮食”填好名称、热量和营养素后点“存入食物库”，就会出现在这里和上方食物库（带“我的”标记），下次一键选用。</p>
+    </div>
+
+    <div class="card">
       <h2>记一笔饮食</h2>
       <div class="row">
         <div style="flex:2">
@@ -436,6 +442,16 @@ function fmtDate(ts) {
 function $(id) { return document.getElementById(id); }
 function n(v) { var x = parseFloat(v); return isNaN(x) ? 0 : x; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var _toastTimer = null;
+function toast(msg) {
+  var t = $('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86%;text-align:center';
+    document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function(){ t.style.opacity = '0'; }, 1800);
+}
 
 /* ================= 静态库 ================= */
 var PART_HOURS = { chest:48, back:72, shoulder:48, arm:48, leg:72, glute:48, core:24 };
@@ -513,22 +529,50 @@ function calc() {
 }
 
 /* ================= 页面2：饮食 ================= */
+function foodMacros(f) {
+  return {
+    p: (f.p != null ? f.p : (f.protein || 0)),
+    c: (f.c != null ? f.c : (f.carbs || 0)),
+    f: (f.f != null ? f.f : (f.fat || 0)),
+    fib: (f.fib != null ? f.fib : (f.fiber || 0))
+  };
+}
 function renderFoodLib() {
   var all = FOOD_LIB.concat(db.customFoods || []);
   var html = '';
   all.forEach(function(f, i) {
-    html += '<button class="libbtn" onclick="fillFoodLib('+i+')"><b>'+esc(f.name)+'</b>'
-      + '<span>'+f.kcal+' kcal · 蛋白'+f.p+' / 碳'+f.c+' / 脂'+f.f+'</span></button>';
+    var m = foodMacros(f);
+    var mine = i >= FOOD_LIB.length ? ' <span class="tag" style="background:#dcfce7;color:#15803d">我的</span>' : '';
+    html += '<button class="libbtn" onclick="fillFoodLib('+i+')"><b>'+esc(f.name)+mine+'</b>'
+      + '<span>'+f.kcal+' kcal · 蛋白'+m.p+' / 碳'+m.c+' / 脂'+m.f+'</span></button>';
   });
   $('foodLib').innerHTML = html;
 }
+function renderCustomFoods() {
+  var list = db.customFoods || [];
+  if (!list.length) { $('customFoodBox').innerHTML = '<div class="empty">还没有自定义食物，去下方填写后点“存入食物库”。</div>'; return; }
+  var html = '<table><tr><th>名称</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
+  list.forEach(function(f, i) {
+    html += '<tr><td>'+esc(f.name)+'</td><td>'+f.kcal+'</td><td>'+(f.protein||0)+'/'+(f.carbs||0)+'/'+(f.fat||0)+'</td>'
+      + '<td style="white-space:nowrap"><button class="del" style="color:var(--green2)" onclick="useCustomFood('+i+')">选用</button> <button class="del" onclick="delCustomFood('+i+')">删除</button></td></tr>';
+  });
+  $('customFoodBox').innerHTML = html + '</table>';
+}
+function useCustomFood(i) {
+  var f = (db.customFoods || [])[i]; if (!f) return;
+  $('foodName').value = f.name; $('foodKcal').value = f.kcal;
+  $('foodP').value = f.protein || ''; $('foodC').value = f.carbs || '';
+  $('foodF').value = f.fat || ''; $('foodFib').value = f.fiber || '';
+}
+function delCustomFood(i) { db.customFoods.splice(i,1); save(); renderDiet(); }
 function fillFoodLib(i) {
   var all = FOOD_LIB.concat(db.customFoods || []);
   var f = all[i]; if (!f) return;
+  var m = foodMacros(f);
   $('foodName').value = f.name;
   $('foodKcal').value = f.kcal;
-  $('foodP').value = f.p || ''; $('foodC').value = f.c || '';
-  $('foodF').value = f.f || ''; $('foodFib').value = f.fib || '';
+  $('foodP').value = m.p || ''; $('foodC').value = m.c || '';
+  $('foodF').value = m.f || ''; $('foodFib').value = m.fib || '';
 }
 function addFood() {
   var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
@@ -546,8 +590,8 @@ function saveCustomFood() {
   if (!name || !(kcal >= 1 && kcal <= 5000)) { $('errFood').style.display='block'; return; }
   db.customFoods = db.customFoods || [];
   db.customFoods.push({ name:name, kcal:Math.round(kcal), protein:n($('foodP').value), carbs:n($('foodC').value), fat:n($('foodF').value), fiber:n($('foodFib').value) });
-  save(); renderFoodLib();
-  alert('已存入食物库：' + name);
+  save(); renderFoodLib(); renderCustomFoods();
+  toast('已存入食物库：' + name);
 }
 function delFood(i) { db.foods.splice(i,1); save(); renderDiet(); }
 
@@ -558,6 +602,7 @@ function macroBar(label, val, target, cls, unit) {
 }
 function renderDiet() {
   renderFoodLib();
+  renderCustomFoods();
   var t = today();
   var foods = db.foods.map(function(f,i){return {f:f,i:i};}).filter(function(x){return x.f.date===t;});
   var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
@@ -614,8 +659,8 @@ function syncMovePart() {
 }
 function addMove() {
   var name = $('newMoveName').value.trim(), part = $('newMovePart').value;
-  if (!name) { alert('请输入动作名称'); return; }
-  if (allMoves().some(function(m){return m.name === name;})) { alert('该动作已存在'); return; }
+  if (!name) { toast('请输入动作名称'); return; }
+  if (allMoves().some(function(m){return m.name === name;})) { toast('该动作已存在'); return; }
   db.customMoves = db.customMoves || [];
   db.customMoves.push({name:name, part:part});
   save(); renderMoveSelect();
@@ -822,7 +867,7 @@ function importData(input) {
       ['foods','exercises','weights','workouts','customMoves','customFoods'].forEach(function(k){ if (!Array.isArray(d[k])) d[k]=[]; });
       if (!d.recovery || typeof d.recovery !== 'object') d.recovery = {};
       db = d; save(); location.reload();
-    } catch (e) { alert('导入失败：文件不是有效的备份 JSON'); }
+    } catch (e) { toast('导入失败：文件不是有效的备份 JSON'); }
   };
   reader.readAsText(file);
   input.value = '';
