@@ -13,10 +13,10 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; -webkit-font-smoothing:antialiased; }
-  header { position:sticky; top:0; z-index:10; background:var(--green); color:#fff; padding:14px 20px; }
+  header { background:var(--green); color:#fff; padding:14px 20px; }
   header h1 { font-size:20px; }
   header p { font-size:12px; opacity:.82; margin-top:2px; }
-  nav { position:sticky; top:60px; z-index:10; display:flex; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav { position:sticky; top:0; z-index:10; display:flex; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; box-shadow:0 1px 3px rgba(0,0,0,.05); }
   nav button { flex:0 0 auto; padding:12px 18px; border:none; background:none; font-size:15px; color:var(--dim); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
   nav button.on { color:var(--green); font-weight:bold; border-bottom-color:var(--green2); }
   main { max-width:760px; margin:0 auto; padding:16px 14px 40px; }
@@ -24,10 +24,12 @@
   .card h2 { font-size:16px; color:var(--green); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
   .card h2 .sub { font-size:12px; color:var(--faint); font-weight:normal; }
   label { display:block; font-size:13px; color:var(--dim); margin:10px 0 4px; }
-  input, select { width:100%; padding:9px 10px; border:1px solid #cfd9d4; border-radius:8px; font-size:15px; background:#fbfdfc; color:var(--txt); }
+  input, select { width:100%; min-width:0; max-width:100%; padding:10px 10px; border:1px solid #cfd9d4; border-radius:8px; font-size:15px; background:#fbfdfc; color:var(--txt); }
+  input[type="date"] { -webkit-appearance:none; appearance:none; text-align:left; min-height:42px; }
   input:focus, select:focus { outline:2px solid rgba(22,163,74,.35); border-color:var(--green2); }
   .row { display:flex; gap:10px; }
   .row > div { flex:1; min-width:0; }
+  .row.macros > div { flex:1 1 0; }
   .btn { display:inline-block; width:100%; margin-top:14px; padding:11px 0; background:var(--green2); color:#fff; border:none; border-radius:9px; font-size:15px; cursor:pointer; font-weight:600; }
   .btn:active { background:var(--green3); }
   .btn.ghost { background:#fff; color:var(--green); border:1px solid var(--green2); }
@@ -44,8 +46,8 @@
   .err { color:var(--red); font-size:13px; margin-top:8px; display:none; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th, td { padding:8px 6px; border-bottom:1px solid #eef2f0; text-align:left; vertical-align:middle; }
-  th { color:var(--dim); font-weight:normal; font-size:13px; }
-  .del { color:var(--red); cursor:pointer; border:none; background:none; font-size:13px; padding:2px 4px; }
+  th { color:var(--dim); font-weight:normal; font-size:13px; white-space:nowrap; }
+  .del { color:var(--red); cursor:pointer; border:none; background:none; font-size:13px; padding:2px 4px; white-space:nowrap; }
   .empty { color:var(--faint); font-size:13px; text-align:center; padding:14px 0; }
   .hint { font-size:12px; color:var(--faint); margin-top:10px; line-height:1.7; }
   .gap-pos { color:var(--green2); } .gap-neg { color:var(--red); }
@@ -93,8 +95,13 @@
   @media (max-width:560px){
     .twocol { grid-template-columns:1fr; }
     .setrow, .sethead { grid-template-columns:1fr 1fr 1fr auto; }
+    .row.macros { flex-wrap:wrap; }
+    .row.macros > div { flex:1 1 46%; }
     main { padding:12px 10px 36px; }
     .card { padding:15px; }
+    header { padding:12px 16px; }
+    header h1 { font-size:18px; }
+    nav button { padding:11px 16px; font-size:14px; }
   }
 </style>
 </head>
@@ -232,7 +239,7 @@
           <input id="foodKcal" type="number" placeholder="例如 450">
         </div>
       </div>
-      <div class="row">
+      <div class="row macros">
         <div><label>蛋白质（g）</label><input id="foodP" type="number" step="0.1" placeholder="0"></div>
         <div><label>碳水（g）</label><input id="foodC" type="number" step="0.1" placeholder="0"></div>
         <div><label>脂肪（g）</label><input id="foodF" type="number" step="0.1" placeholder="0"></div>
@@ -555,7 +562,7 @@ function renderDiet() {
   var foods = db.foods.map(function(f,i){return {f:f,i:i};}).filter(function(x){return x.f.date===t;});
   var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
 
-  var html = '<tr><th>食物</th><th>大卡</th><th>蛋白/碳/脂(g)</th><th></th></tr>';
+  var html = '<tr><th>食物</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
   foods.forEach(function(x){
     var f = x.f;
     var macro = (f.protein||0)+'/'+(f.carbs||0)+'/'+(f.fat||0);
