@@ -51,6 +51,9 @@
   .empty { color:var(--faint); font-size:13px; text-align:center; padding:14px 0; }
   .hint { font-size:12px; color:var(--faint); margin-top:10px; line-height:1.7; }
   .gap-pos { color:var(--green2); } .gap-neg { color:var(--red); }
+  .verdict { border-radius:12px; padding:14px; margin-bottom:12px; text-align:center; }
+  .verdict .vlab { font-size:22px; font-weight:800; line-height:1.3; }
+  .verdict .vsub { font-size:12.5px; margin-top:5px; opacity:.9; line-height:1.6; }
   footer { text-align:center; font-size:12px; color:var(--faint); padding:10px 0 26px; line-height:1.8; }
   /* 进度条 */
   .macro { margin:10px 0; }
@@ -207,7 +210,17 @@
   <!-- ===== 页面2：饮食 ===== -->
   <section id="page2" style="display:none">
     <div class="card">
-      <h2>今日热量小结</h2>
+      <h2>选择日期 <span class="sub">查看 / 记录任意一天</span></h2>
+      <div class="row">
+        <div style="flex:2"><input id="dietDate" type="date" onchange="setDietDate(this.value)"></div>
+        <div><button class="btn sm" style="width:100%" onclick="setDietDate(today())">今天</button></div>
+        <div><button class="btn sm ghost" style="width:100%" onclick="setDietDate(offsetDay(-1))">昨天</button></div>
+      </div>
+      <p class="hint">下方小结、宏量进度与饮食列表都对应所选日期；“添加饮食”也会记到所选日期。</p>
+    </div>
+    <div class="card">
+      <h2>当日热量小结</h2>
+      <div class="verdict" id="verdict"></div>
       <div class="grid">
         <div class="cell"><div class="num" id="sIn">0</div><div class="lab">饮食摄入（大卡）</div></div>
         <div class="cell"><div class="num" id="sOut">0</div><div class="lab">训练消耗（大卡）</div></div>
@@ -218,7 +231,7 @@
     </div>
 
     <div class="card">
-      <h2>今日宏量营养素 <span class="sub">对照数据页目标</span></h2>
+      <h2>当日宏量营养素 <span class="sub">对照数据页目标</span></h2>
       <div id="macroBox"><div class="empty">完成「数据」页计算后，这里显示蛋白质 / 碳水 / 脂肪 / 膳食纤维进度。</div></div>
     </div>
 
@@ -234,23 +247,26 @@
     </div>
 
     <div class="card">
-      <h2>记一笔饮食</h2>
+      <h2>记一笔饮食 <span class="sub">填克数自动换算热量与营养</span></h2>
+      <label>吃了什么</label>
+      <input id="foodName" type="text" placeholder="例如：卤鸡腿 + 米饭">
       <div class="row">
-        <div style="flex:2">
-          <label>吃了什么</label>
-          <input id="foodName" type="text" placeholder="例如：卤鸡腿 + 米饭">
+        <div>
+          <label>克数（g）</label>
+          <input id="foodG" type="number" step="1" placeholder="例如 120" oninput="onGramsInput()">
         </div>
         <div>
           <label>热量（大卡）</label>
-          <input id="foodKcal" type="number" placeholder="例如 450">
+          <input id="foodKcal" type="number" placeholder="例如 450" oninput="manualOverride()">
         </div>
       </div>
       <div class="row macros">
-        <div><label>蛋白质（g）</label><input id="foodP" type="number" step="0.1" placeholder="0"></div>
-        <div><label>碳水（g）</label><input id="foodC" type="number" step="0.1" placeholder="0"></div>
-        <div><label>脂肪（g）</label><input id="foodF" type="number" step="0.1" placeholder="0"></div>
-        <div><label>膳食纤维（g）</label><input id="foodFib" type="number" step="0.1" placeholder="0"></div>
+        <div><label>蛋白质（g）</label><input id="foodP" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>碳水（g）</label><input id="foodC" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>脂肪（g）</label><input id="foodF" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
+        <div><label>膳食纤维（g）</label><input id="foodFib" type="number" step="0.1" placeholder="0" oninput="manualOverride()"></div>
       </div>
+      <p class="hint" id="baseHint">手动模式：直接填热量与营养素；或从上方食物库点选后按克数自动换算。</p>
       <div class="row" style="gap:10px">
         <button class="btn" onclick="addFood()">添加饮食</button>
         <button class="btn ghost" onclick="saveCustomFood()">存入食物库</button>
@@ -469,21 +485,21 @@ var MOVE_LIB = [
 ];
 
 var FOOD_LIB = [
-  {name:'卤鸡腿（1个约120g）', kcal:210, p:22, c:2, f:13, fib:0},
-  {name:'米饭（1碗约150g熟）', kcal:174, p:3.6, c:38, f:0.4, fib:1},
-  {name:'馒头（1个约100g）', kcal:223, p:7, c:47, f:1.1, fib:1.5},
-  {name:'鸡蛋（1个）', kcal:70, p:6.3, c:0.6, f:5, fib:0},
-  {name:'鸡胸肉（100g生）', kcal:110, p:23, c:0, f:1.2, fib:0},
-  {name:'牛奶（250ml）', kcal:150, p:8, c:12, f:8, fib:0},
-  {name:'无糖酸奶（150g）', kcal:100, p:9, c:6, f:4, fib:0},
-  {name:'香蕉（1根）', kcal:90, p:1.1, c:23, f:0.3, fib:2.6},
-  {name:'燕麦（40g干）', kcal:150, p:5, c:27, f:3, fib:4},
-  {name:'西兰花（100g）', kcal:34, p:2.8, c:7, f:0.4, fib:2.6},
-  {name:'全麦面包（1片）', kcal:75, p:3, c:13, f:1, fib:2},
-  {name:'卤牛肉（100g）', kcal:250, p:30, c:2, f:13, fib:0},
-  {name:'红薯（150g）', kcal:130, p:2, c:30, f:0.2, fib:3.9},
-  {name:'兰州拉面（1碗）', kcal:550, p:25, c:70, f:18, fib:3},
-  {name:'全麦意面（100g熟）', kcal:158, p:6, c:31, f:1, fib:3}
+  {name:'卤鸡腿', g:120, kcal:210, p:22, c:2, f:13, fib:0},
+  {name:'米饭(熟)', g:150, kcal:174, p:3.6, c:38, f:0.4, fib:1},
+  {name:'馒头', g:100, kcal:223, p:7, c:47, f:1.1, fib:1.5},
+  {name:'鸡蛋', g:50, kcal:70, p:6.3, c:0.6, f:5, fib:0},
+  {name:'鸡胸肉(生)', g:100, kcal:110, p:23, c:0, f:1.2, fib:0},
+  {name:'牛奶', g:250, kcal:150, p:8, c:12, f:8, fib:0},
+  {name:'无糖酸奶', g:150, kcal:100, p:9, c:6, f:4, fib:0},
+  {name:'香蕉', g:120, kcal:90, p:1.1, c:23, f:0.3, fib:2.6},
+  {name:'燕麦(干)', g:40, kcal:150, p:5, c:27, f:3, fib:4},
+  {name:'西兰花', g:100, kcal:34, p:2.8, c:7, f:0.4, fib:2.6},
+  {name:'全麦面包', g:35, kcal:75, p:3, c:13, f:1, fib:2},
+  {name:'卤牛肉', g:100, kcal:250, p:30, c:2, f:13, fib:0},
+  {name:'红薯', g:150, kcal:130, p:2, c:30, f:0.2, fib:3.9},
+  {name:'兰州拉面', g:500, kcal:550, p:25, c:70, f:18, fib:3},
+  {name:'全麦意面(熟)', g:100, kcal:158, p:6, c:31, f:1, fib:3}
 ];
 
 /* ================= 页签切换 ================= */
@@ -529,69 +545,85 @@ function calc() {
 }
 
 /* ================= 页面2：饮食 ================= */
-function foodMacros(f) {
-  return {
-    p: (f.p != null ? f.p : (f.protein || 0)),
-    c: (f.c != null ? f.c : (f.carbs || 0)),
-    f: (f.f != null ? f.f : (f.fat || 0)),
-    fib: (f.fib != null ? f.fib : (f.fiber || 0))
-  };
-}
+var dietDate = today();
+var currentBase = null; // {name, per100:{kcal,p,c,f,fib}}
+
+function offsetDay(n){ var d=new Date(); d.setDate(d.getDate()+n); return todayStr(d); }
+function setDietDate(d){ if(!d) return; dietDate=d; $('dietDate').value=d; renderDiet(); }
+function per100(it){ var g=it.g||100; return { kcal:it.kcal/g*100, p:(it.p||0)/g*100, c:(it.c||0)/g*100, f:(it.f||0)/g*100, fib:(it.fib||0)/g*100 }; }
+function r1(x){ return Math.round(x*10)/10; }
+
 function renderFoodLib() {
   var all = FOOD_LIB.concat(db.customFoods || []);
   var html = '';
   all.forEach(function(f, i) {
-    var m = foodMacros(f);
+    var m = per100(f);
     var mine = i >= FOOD_LIB.length ? ' <span class="tag" style="background:#dcfce7;color:#15803d">我的</span>' : '';
     html += '<button class="libbtn" onclick="fillFoodLib('+i+')"><b>'+esc(f.name)+mine+'</b>'
-      + '<span>'+f.kcal+' kcal · 蛋白'+m.p+' / 碳'+m.c+' / 脂'+m.f+'</span></button>';
+      + '<span>每100g '+Math.round(m.kcal)+' kcal · 蛋白'+r1(m.p)+'/碳'+r1(m.c)+'/脂'+r1(m.f)+' · 默认'+(f.g||100)+'g</span></button>';
   });
   $('foodLib').innerHTML = html;
 }
 function renderCustomFoods() {
   var list = db.customFoods || [];
   if (!list.length) { $('customFoodBox').innerHTML = '<div class="empty">还没有自定义食物，去下方填写后点“存入食物库”。</div>'; return; }
-  var html = '<table><tr><th>名称</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
+  var html = '<table><tr><th>名称</th><th>每100g大卡</th><th>默认克数</th><th></th></tr>';
   list.forEach(function(f, i) {
-    html += '<tr><td>'+esc(f.name)+'</td><td>'+f.kcal+'</td><td>'+(f.protein||0)+'/'+(f.carbs||0)+'/'+(f.fat||0)+'</td>'
+    var m = per100(f);
+    html += '<tr><td>'+esc(f.name)+'</td><td>'+Math.round(m.kcal)+'</td><td>'+(f.g||100)+'g</td>'
       + '<td style="white-space:nowrap"><button class="del" style="color:var(--green2)" onclick="useCustomFood('+i+')">选用</button> <button class="del" onclick="delCustomFood('+i+')">删除</button></td></tr>';
   });
   $('customFoodBox').innerHTML = html + '</table>';
 }
-function useCustomFood(i) {
-  var f = (db.customFoods || [])[i]; if (!f) return;
-  $('foodName').value = f.name; $('foodKcal').value = f.kcal;
-  $('foodP').value = f.protein || ''; $('foodC').value = f.carbs || '';
-  $('foodF').value = f.fat || ''; $('foodFib').value = f.fiber || '';
-}
+function useCustomFood(i) { fillFoodLib(FOOD_LIB.length + i); }
 function delCustomFood(i) { db.customFoods.splice(i,1); save(); renderDiet(); }
 function fillFoodLib(i) {
   var all = FOOD_LIB.concat(db.customFoods || []);
   var f = all[i]; if (!f) return;
-  var m = foodMacros(f);
+  currentBase = { name:f.name, per100:per100(f) };
   $('foodName').value = f.name;
-  $('foodKcal').value = f.kcal;
-  $('foodP').value = m.p || ''; $('foodC').value = m.c || '';
-  $('foodF').value = m.f || ''; $('foodFib').value = m.fib || '';
+  $('foodG').value = f.g || 100;
+  recomputeFromGrams();
+  updateBaseHint();
+}
+function recomputeFromGrams() {
+  if (!currentBase) return;
+  var g = +$('foodG').value; if (!(g > 0)) return;
+  var k = g/100, m = currentBase.per100;
+  $('foodKcal').value = Math.round(m.kcal*k);
+  $('foodP').value = r1(m.p*k);
+  $('foodC').value = r1(m.c*k);
+  $('foodF').value = r1(m.f*k);
+  $('foodFib').value = r1(m.fib*k);
+}
+function onGramsInput() { recomputeFromGrams(); }
+function manualOverride() { currentBase = null; updateBaseHint(); }
+function updateBaseHint() {
+  $('baseHint').textContent = currentBase
+    ? ('基准：'+currentBase.name+'（每100g '+Math.round(currentBase.per100.kcal)+' kcal）。改克数自动换算热量与营养素；手动改任一数值则切回手动模式。')
+    : '手动模式：直接填热量与营养素；或从上方食物库点选后按克数自动换算。';
 }
 function addFood() {
   var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
   var ok = name && kcal >= 1 && kcal <= 5000;
   $('errFood').style.display = ok ? 'none' : 'block';
   if (!ok) return;
-  db.foods.push({ date:today(), name:name, kcal:Math.round(kcal),
+  var g = +$('foodG').value;
+  db.foods.push({ date:dietDate, name:name, grams:(g>0?g:null), kcal:Math.round(kcal),
     protein:n($('foodP').value), carbs:n($('foodC').value), fat:n($('foodF').value), fiber:n($('foodFib').value) });
   save();
-  $('foodName').value=''; $('foodKcal').value=''; $('foodP').value=''; $('foodC').value=''; $('foodF').value=''; $('foodFib').value='';
+  $('foodName').value=''; $('foodG').value=''; $('foodKcal').value=''; $('foodP').value=''; $('foodC').value=''; $('foodF').value=''; $('foodFib').value='';
+  currentBase = null; updateBaseHint();
   renderDiet();
 }
 function saveCustomFood() {
   var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
   if (!name || !(kcal >= 1 && kcal <= 5000)) { $('errFood').style.display='block'; return; }
+  var g = +$('foodG').value; if (!(g > 0)) g = 100;
   db.customFoods = db.customFoods || [];
-  db.customFoods.push({ name:name, kcal:Math.round(kcal), protein:n($('foodP').value), carbs:n($('foodC').value), fat:n($('foodF').value), fiber:n($('foodFib').value) });
-  save(); renderFoodLib(); renderCustomFoods();
-  toast('已存入食物库：' + name);
+  db.customFoods.push({ name:name, g:g, kcal:Math.round(kcal), p:n($('foodP').value), c:n($('foodC').value), f:n($('foodF').value), fib:n($('foodFib').value) });
+  save(); renderDiet();
+  toast('已存入食物库：'+name+'（默认'+g+'g）');
 }
 function delFood(i) { db.foods.splice(i,1); save(); renderDiet(); }
 
@@ -603,17 +635,17 @@ function macroBar(label, val, target, cls, unit) {
 function renderDiet() {
   renderFoodLib();
   renderCustomFoods();
-  var t = today();
+  var t = dietDate;
   var foods = db.foods.map(function(f,i){return {f:f,i:i};}).filter(function(x){return x.f.date===t;});
   var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
 
-  var html = '<tr><th>食物</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
+  var html = '<tr><th>食物</th><th>克数</th><th>大卡</th><th>蛋白/碳/脂</th><th></th></tr>';
   foods.forEach(function(x){
     var f = x.f;
     var macro = (f.protein||0)+'/'+(f.carbs||0)+'/'+(f.fat||0);
-    html += '<tr><td>'+esc(f.name)+'</td><td>'+f.kcal+'</td><td>'+macro+'</td><td><button class="del" onclick="delFood('+x.i+')">删除</button></td></tr>';
+    html += '<tr><td>'+esc(f.name)+'</td><td>'+(f.grams?f.grams+'g':'—')+'</td><td>'+f.kcal+'</td><td>'+macro+'</td><td><button class="del" onclick="delFood('+x.i+')">删除</button></td></tr>';
   });
-  $('foodTable').innerHTML = foods.length ? html : '<tr><td class="empty" colspan="4">今天还没有饮食记录</td></tr>';
+  $('foodTable').innerHTML = foods.length ? html : '<tr><td class="empty" colspan="5">该日期还没有饮食记录</td></tr>';
 
   var sin = foods.reduce(function(s,x){return s+x.f.kcal;},0);
   var sout = exs.reduce(function(s,x){return s+x.e.kcal;},0);
@@ -626,7 +658,24 @@ function renderDiet() {
     $('sGap').className = 'num ' + (gap >= 0 ? 'gap-pos' : 'gap-neg');
   } else { $('sTdee').textContent='--'; $('sGap').textContent='--'; }
 
-  // 宏量进度
+  // 吃超 / 吃少 判定（对应所选日期）
+  var v = $('verdict');
+  if (!db.profile) {
+    v.style.background = '#f7faf8'; v.style.color = 'var(--dim)';
+    v.innerHTML = '<div class="vlab" style="font-size:15px">先在「数据」页计算 TDEE</div><div class="vsub">计算后这里会显示当天吃超还是吃少。</div>';
+  } else {
+    var burn = db.profile.tdee + sout;
+    var gap2 = burn - sin;
+    var lab, bg, fg;
+    if (gap2 > 0) { lab = '吃少了 · 缺口 +'+gap2+' 大卡'; bg='#f0fdf4'; fg='#15803d'; }
+    else if (gap2 < 0) { lab = '吃超了 · 超出 '+(-gap2)+' 大卡'; bg='#fef2f2'; fg='#b91c1c'; }
+    else { lab = '刚好持平 · 缺口 0 大卡'; bg='#f7faf8'; fg='#5b6b65'; }
+    var tgt = db.profile.target;
+    var vsTarget = sin>tgt ? ('比建议摄入('+tgt+')多 '+(sin-tgt)+' 大卡') : sin<tgt ? ('比建议摄入('+tgt+')少 '+(tgt-sin)+' 大卡') : ('与建议摄入('+tgt+')持平');
+    v.style.background = bg; v.style.color = fg;
+    v.innerHTML = '<div class="vlab">'+lab+'</div><div class="vsub">摄入 '+sin+' / 总消耗 '+burn+'（TDEE '+db.profile.tdee+' + 训练 '+sout+'）<br>'+vsTarget+'</div>';
+  }
+
   if (db.profile) {
     var p = foods.reduce(function(s,x){return s+(x.f.protein||0);},0);
     var c = foods.reduce(function(s,x){return s+(x.f.carbs||0);},0);
@@ -882,6 +931,7 @@ function clearData() {
 /* ================= 初始化 ================= */
 (function init(){
   $('wDate').value = today();
+  $('dietDate').value = today();
   // 部位下拉
   $('newMovePart').innerHTML = PART_ORDER.map(function(p){ return '<option value="'+p+'">'+PART_NAME[p]+'</option>'; }).join('');
   // 人体图点击
