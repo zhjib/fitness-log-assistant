@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健身日志助手</title>
+<style>
+  /* ===== 基础样式 ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f2f5f4; color: #22302c; min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: #14532d; color: #fff; padding: 14px 20px;
+  }
+  header h1 { font-size: 20px; }
+  header p { font-size: 12px; opacity: .8; margin-top: 2px; }
+  nav {
+    position: sticky; top: 62px; z-index: 10;
+    display: flex; background: #fff; border-bottom: 1px solid #dde5e1;
+  }
+  nav button {
+    flex: 1; padding: 12px 0; border: none; background: none;
+    font-size: 15px; color: #5b6b65; cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  nav button.on { color: #14532d; font-weight: bold; border-bottom-color: #16a34a; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 18px;
+    margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .card h2 { font-size: 16px; color: #14532d; margin-bottom: 12px; }
+  label { display: block; font-size: 13px; color: #5b6b65; margin: 10px 0 4px; }
+  input, select {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfd9d4;
+    border-radius: 8px; font-size: 15px; background: #fbfdfc;
+  }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .btn {
+    display: block; width: 100%; margin-top: 14px; padding: 11px 0;
+    background: #16a34a; color: #fff; border: none; border-radius: 8px;
+    font-size: 15px; cursor: pointer;
+  }
+  .btn:active { background: #15803d; }
+  .result { margin-top: 14px; display: none; }
+  .big {
+    text-align: center; padding: 14px; background: #f0fdf4;
+    border-radius: 10px; margin-bottom: 10px;
+  }
+  .big .num { font-size: 30px; font-weight: bold; color: #14532d; }
+  .big .lab { font-size: 13px; color: #5b6b65; margin-top: 2px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .grid .cell {
+    flex: 1 1 45%; background: #f7faf8; border-radius: 8px;
+    padding: 10px; text-align: center;
+  }
+  .cell .num { font-size: 18px; font-weight: bold; color: #22302c; }
+  .cell .lab { font-size: 12px; color: #5b6b65; }
+  .err { color: #b91c1c; font-size: 13px; margin-top: 8px; display: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid #eef2f0; text-align: left; }
+  th { color: #5b6b65; font-weight: normal; font-size: 13px; }
+  .del { color: #b91c1c; cursor: pointer; border: none; background: none; font-size: 13px; }
+  .empty { color: #9aa8a2; font-size: 13px; text-align: center; padding: 12px 0; }
+  .hint { font-size: 12px; color: #9aa8a2; margin-top: 10px; line-height: 1.6; }
+  .gap-pos { color: #16a34a; } .gap-neg { color: #b91c1c; }
+  footer { text-align: center; font-size: 12px; color: #9aa8a2; padding: 10px 0 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>健身日志助手</h1>
+  <p>算热量 · 记饮食 · 记训练 · 看缺口 —— 数据保存在本机浏览器</p>
+</header>
+
+<nav>
+  <button id="tab1" class="on" onclick="show(1)"><span>我的数据</span></button>
+  <button id="tab2" onclick="show(2)"><span>今日记录</span></button>
+  <button id="tab3" onclick="show(3)"><span>体重记录</span></button>
+</nav>
+
+<main>
+  <!-- ===== 页面1：我的数据（TDEE 计算） ===== -->
+  <section id="page1">
+    <div class="card">
+      <h2>填写身体信息</h2>
+      <div class="row">
+        <div>
+          <label>性别</label>
+          <select id="sex"><option value="男">男</option><option value="女">女</option></select>
+        </div>
+        <div>
+          <label>年龄（岁）</label>
+          <input id="age" type="number" value="22">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>身高（cm）</label>
+          <input id="height" type="number" value="170">
+        </div>
+        <div>
+          <label>体重（kg）</label>
+          <input id="weight" type="number" value="65">
+        </div>
+      </div>
+      <label>日常活动量</label>
+      <select id="activity">
+        <option value="1.2">久坐（基本不运动）</option>
+        <option value="1.375">轻度活动（每周练1-3次）</option>
+        <option value="1.55" selected>中度活动（每周练3-5次）</option>
+        <option value="1.725">高度活动（每周练6-7次）</option>
+      </select>
+      <label>我的目标</label>
+      <select id="goal">
+        <option value="cut" selected>减脂（热量下调20%）</option>
+        <option value="keep">维持体重</option>
+        <option value="gain">增肌（热量上调10%）</option>
+      </select>
+      <button class="btn" onclick="calc()">计算我的热量方案</button>
+      <p class="err" id="err1">请正确填写：年龄 10-90，身高 100-230cm，体重 30-200kg。</p>
+      <div class="result" id="result1">
+        <div class="big">
+          <div class="num" id="rTdee">--</div>
+          <div class="lab">每日总消耗 TDEE（大卡）</div>
+        </div>
+        <div class="big">
+          <div class="num" id="rTarget">--</div>
+          <div class="lab" id="rTargetLab">建议每日摄入（大卡）</div>
+        </div>
+        <div class="grid">
+          <div class="cell"><div class="num" id="rP">--</div><div class="lab">蛋白质（克）</div></div>
+          <div class="cell"><div class="num" id="rC">--</div><div class="lab">碳水（克）</div></div>
+          <div class="cell"><div class="num" id="rF">--</div><div class="lab">脂肪（克）</div></div>
+          <div class="cell"><div class="num" id="rFiber">25-30</div><div class="lab">膳食纤维（克）</div></div>
+        </div>
+        <p class="hint">基础代谢用 Mifflin-St Jeor 公式估算，再乘活动系数得到 TDEE。减脂时蛋白质按每公斤体重 2 克、增肌 1.8 克，脂肪约 0.8 克/公斤，剩余热量分给碳水。结果仅供参考。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页面2：今日记录（饮食 + 训练 + 热量缺口） ===== -->
+  <section id="page2" style="display:none">
+    <div class="card">
+      <h2>今日热量小结</h2>
+      <div class="grid">
+        <div class="cell"><div class="num" id="sIn">0</div><div class="lab">饮食摄入（大卡）</div></div>
+        <div class="cell"><div class="num" id="sOut">0</div><div class="lab">训练消耗（大卡）</div></div>
+        <div class="cell"><div class="num" id="sTdee">--</div><div class="lab">TDEE（大卡）</div></div>
+        <div class="cell"><div class="num" id="sGap">--</div><div class="lab">今日热量缺口（大卡）</div></div>
+      </div>
+      <p class="hint">热量缺口 = TDEE + 训练消耗 − 饮食摄入。为正代表今天吃得比消耗少（利于减脂）。请先在「我的数据」页完成计算。</p>
+    </div>
+
+    <div class="card">
+      <h2>记一笔饮食</h2>
+      <div class="row">
+        <div style="flex:2">
+          <label>吃了什么</label>
+          <input id="foodName" type="text" placeholder="例如：卤鸡腿 + 米饭">
+        </div>
+        <div>
+          <label>热量（大卡）</label>
+          <input id="foodKcal" type="number" placeholder="例如 450">
+        </div>
+      </div>
+      <button class="btn" onclick="addFood()">添加饮食</button>
+      <p class="err" id="errFood">请填写食物名称，并输入 1-5000 之间的热量。</p>
+      <table id="foodTable"></table>
+    </div>
+
+    <div class="card">
+      <h2>记一次训练</h2>
+      <label>训练项目（MET 值来自《2024 体力活动汇编》）</label>
+      <select id="exName">
+        <option value="3.5">力量训练（器械/自由重量）MET 3.5</option>
+        <option value="4.3">快走 MET 4.3</option>
+        <option value="7.0">慢跑 MET 7.0</option>
+        <option value="6.8">骑行（中等速度）MET 6.8</option>
+        <option value="6.0">游泳（休闲）MET 6.0</option>
+        <option value="11.0">跳绳 MET 11.0</option>
+        <option value="11.0">HIIT 高强度间歇 MET 11.0</option>
+        <option value="2.5">瑜伽/拉伸 MET 2.5</option>
+      </select>
+      <label>时长（分钟）</label>
+      <input id="exMin" type="number" placeholder="例如 60">
+      <button class="btn" onclick="addEx()">添加训练</button>
+      <p class="err" id="errEx">请输入 1-600 之间的训练分钟数。</p>
+      <p class="hint">消耗估算公式：大卡 ≈ MET × 体重(kg) × 小时数。</p>
+      <table id="exTable"></table>
+    </div>
+  </section>
+
+  <!-- ===== 页面3：体重记录 ===== -->
+  <section id="page3" style="display:none">
+    <div class="card">
+      <h2>记录今天的体重</h2>
+      <div class="row">
+        <div>
+          <label>日期</label>
+          <input id="wDate" type="date">
+        </div>
+        <div>
+          <label>体重（kg）</label>
+          <input id="wKg" type="number" step="0.1" placeholder="例如 65.5">
+        </div>
+      </div>
+      <button class="btn" onclick="addWeight()">保存体重</button>
+      <p class="err" id="errW">请选择日期，并输入 30-200 之间的体重。</p>
+      <p class="hint" id="wTrend"></p>
+      <table id="wTable"></table>
+    </div>
+  </section>
+</main>
+
+<footer>健身日志助手 · 课程结项作品 · 数据仅保存在本机浏览器（localStorage）</footer>
+
+<script>
+/* ===== 数据：全部存在浏览器 localStorage，不需要服务器 ===== */
+var KEY = 'liftlog_simple_v1';
+var db = load();
+
+function load() {
+  try {
+    var s = localStorage.getItem(KEY);
+    if (s) return JSON.parse(s);
+  } catch (e) {}
+  return { profile: null, foods: [], exercises: [], weights: [] };
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+function today() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function $(id) { return document.getElementById(id); }
+
+/* ===== 页面切换 ===== */
+function show(n) {
+  for (var i = 1; i <= 3; i++) {
+    $('page'+i).style.display = (i === n) ? '' : 'none';
+    $('tab'+i).className = (i === n) ? 'on' : '';
+  }
+  if (n === 2) renderToday();
+  if (n === 3) renderWeights();
+}
+
+/* ===== 页面1：TDEE 计算 ===== */
+function calc() {
+  var age = +$('age').value, h = +$('height').value, w = +$('weight').value;
+  var ok = age >= 10 && age <= 90 && h >= 100 && h <= 230 && w >= 30 && w <= 200;
+  $('err1').style.display = ok ? 'none' : 'block';
+  if (!ok) { $('result1').style.display = 'none'; return; }
+
+  var sex = $('sex').value;
+  var bmr = 10*w + 6.25*h - 5*age + (sex === '男' ? 5 : -161); // Mifflin-St Jeor
+  var tdee = Math.round(bmr * +$('activity').value);
+  var goal = $('goal').value;
+  var target = goal === 'cut' ? Math.round(tdee*0.8) : goal === 'gain' ? Math.round(tdee*1.1) : tdee;
+  var protein = Math.round(w * (goal === 'cut' ? 2.0 : 1.8));
+  var fat = Math.round(w * 0.8);
+  var carbs = Math.max(0, Math.round((target - protein*4 - fat*9) / 4));
+
+  db.profile = { sex: sex, age: age, height: h, weight: w, activity: $('activity').value, goal: goal, tdee: tdee, target: target };
+  save();
+
+  $('rTdee').textContent = tdee;
+  $('rTarget').textContent = target;
+  $('rTargetLab').textContent = goal === 'cut' ? '减脂建议每日摄入（大卡）' : goal === 'gain' ? '增肌建议每日摄入（大卡）' : '维持建议每日摄入（大卡）';
+  $('rP').textContent = protein;
+  $('rC').textContent = carbs;
+  $('rF').textContent = fat;
+  $('result1').style.display = 'block';
+}
+
+/* ===== 页面2：饮食 / 训练记录 ===== */
+function addFood() {
+  var name = $('foodName').value.trim(), kcal = +$('foodKcal').value;
+  var ok = name && kcal >= 1 && kcal <= 5000;
+  $('errFood').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  db.foods.push({ date: today(), name: name, kcal: Math.round(kcal) });
+  save();
+  $('foodName').value = ''; $('foodKcal').value = '';
+  renderToday();
+}
+function addEx() {
+  var min = +$('exMin').value;
+  var ok = min >= 1 && min <= 600;
+  $('errEx').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  var sel = $('exName');
+  var met = +sel.value;
+  var name = sel.options[sel.selectedIndex].text.replace(/\s*MET\s*[\d.]+\s*$/, '');
+  var w = db.profile ? db.profile.weight : 65;
+  var kcal = Math.round(met * w * min / 60);
+  db.exercises.push({ date: today(), name: name, min: min, kcal: kcal });
+  save();
+  $('exMin').value = '';
+  renderToday();
+}
+function delItem(list, i) { db[list].splice(i, 1); save(); renderToday(); }
+
+function renderToday() {
+  var t = today();
+  var foods = db.foods.map(function(f,i){return {f:f,i:i};}).filter(function(x){return x.f.date===t;});
+  var exs = db.exercises.map(function(e,i){return {e:e,i:i};}).filter(function(x){return x.e.date===t;});
+
+  var html = '<tr><th><span>食物</span></th><th><span>大卡</span></th><th></th></tr>';
+  foods.forEach(function(x){
+    html += '<tr><td><span>'+x.f.name+'</span></td><td><span>'+x.f.kcal+'</span></td><td><button class="del" onclick="delItem(\'foods\','+x.i+')">删除</button></td></tr>';
+  });
+  $('foodTable').innerHTML = foods.length ? html : '<tr><td class="empty">今天还没有饮食记录</td></tr>';
+
+  html = '<tr><th><span>项目</span></th><th><span>分钟</span></th><th><span>大卡</span></th><th></th></tr>';
+  exs.forEach(function(x){
+    html += '<tr><td><span>'+x.e.name+'</span></td><td><span>'+x.e.min+'</span></td><td><span>'+x.e.kcal+'</span></td><td><button class="del" onclick="delItem(\'exercises\','+x.i+')">删除</button></td></tr>';
+  });
+  $('exTable').innerHTML = exs.length ? html : '<tr><td class="empty">今天还没有训练记录</td></tr>';
+
+  var sin = foods.reduce(function(s,x){return s+x.f.kcal;},0);
+  var sout = exs.reduce(function(s,x){return s+x.e.kcal;},0);
+  $('sIn').textContent = sin;
+  $('sOut').textContent = sout;
+  if (db.profile) {
+    var gap = db.profile.tdee + sout - sin;
+    $('sTdee').textContent = db.profile.tdee;
+    $('sGap').textContent = (gap > 0 ? '+' : '') + gap;
+    $('sGap').className = 'num ' + (gap >= 0 ? 'gap-pos' : 'gap-neg');
+  } else {
+    $('sTdee').textContent = '--';
+    $('sGap').textContent = '--';
+  }
+}
+
+/* ===== 页面3：体重记录 ===== */
+function addWeight() {
+  var date = $('wDate').value, kg = +$('wKg').value;
+  var ok = date && kg >= 30 && kg <= 200;
+  $('errW').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  db.weights = db.weights.filter(function(x){return x.date !== date;}); // 同一天覆盖
+  db.weights.push({ date: date, kg: kg });
+  db.weights.sort(function(a,b){return a.date < b.date ? -1 : 1;});
+  save();
+  $('wKg').value = '';
+  renderWeights();
+}
+function delWeight(i) { db.weights.splice(i,1); save(); renderWeights(); }
+
+function renderWeights() {
+  var html = '<tr><th><span>日期</span></th><th><span>体重(kg)</span></th><th></th></tr>';
+  db.weights.forEach(function(x,i){
+    html += '<tr><td><span>'+x.date+'</span></td><td><span>'+x.kg+'</span></td><td><button class="del" onclick="delWeight('+i+')">删除</button></td></tr>';
+  });
+  $('wTable').innerHTML = db.weights.length ? html : '<tr><td class="empty">还没有体重记录</td></tr>';
+  if (db.weights.length >= 2) {
+    var diff = (db.weights[db.weights.length-1].kg - db.weights[0].kg).toFixed(1);
+    $('wTrend').textContent = '从 ' + db.weights[0].date + ' 到现在，体重变化 ' + (diff > 0 ? '+' : '') + diff + ' kg。';
+  } else {
+    $('wTrend').textContent = '记录两天以上体重后，这里会显示变化趋势。';
+  }
+}
+
+/* ===== 初始化：回填上次保存的数据 ===== */
+(function init(){
+  $('wDate').value = today();
+  if (db.profile) {
+    $('sex').value = db.profile.sex;
+    $('age').value = db.profile.age;
+    $('height').value = db.profile.height;
+    $('weight').value = db.profile.weight;
+    $('activity').value = db.profile.activity;
+    $('goal').value = db.profile.goal;
+    calc();
+  }
+  renderToday();
+  renderWeights();
+})();
+</script>
+</body>
+</html>

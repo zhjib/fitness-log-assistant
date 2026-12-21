@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="description" content="健身日志助手：免登录、免安装，双击即用。按身高体重年龄算 TDEE，给出减脂/增肌饮食比例，记录饮食与训练，自动计算每日热量缺口，支持体重记录。">
+<title>健身日志助手 · 结课作品</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0c0f; --panel:#13161b; --panel2:#181c22; --line:#262b33;
+  --txt:#eef1f5; --dim:#98a0ab; --accent:#ff7a45; --accent2:#3ddc84;
+  --blue:#5aa9ff; --maxw:1120px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px 400px at 78% 6%, rgba(255,122,69,.16), transparent 70%),
+    radial-gradient(500px 380px at 12% 22%, rgba(90,169,255,.12), transparent 70%),
+    radial-gradient(700px 500px at 50% 100%, rgba(61,220,132,.06), transparent 70%);}
+header.nav{position:sticky;top:0;z-index:11;backdrop-filter:blur(12px);
+  background:rgba(11,12,15,.72);border-bottom:1px solid rgba(38,43,51,.7)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:18px}
+.logo svg{width:24px;height:24px;stroke:var(--accent)}
+.logo small{font-size:11px;color:var(--dim);font-weight:500;letter-spacing:1px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--dim)}
+.navlinks a:hover{color:var(--txt)}
+.nav .cta{padding:9px 16px;border-radius:10px;background:var(--accent);color:#141414;font-weight:700;font-size:14px}
+section{position:relative;z-index:1}
+section[id]{scroll-margin-top:92px}
+.hero{padding:74px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#ffb08a;
+  background:rgba(255,122,69,.12);border:1px solid rgba(255,122,69,.3);
+  padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+h1{font-size:52px;line-height:1.14;margin:0 0 18px;letter-spacing:-.5px;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--dim);font-size:17px;max-width:520px;margin:0 0 26px}
+.lead b{color:var(--txt);font-weight:600}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;
+  border-radius:12px;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--accent);color:#141414}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.meta span::before{content:"·";color:var(--accent);margin-right:8px}
+.preview{position:relative;display:flex;justify-content:center;padding:8px 0}
+.phone{width:322px;border-radius:38px;padding:12px;background:linear-gradient(160deg,#20242b,#0d1014);
+  border:1px solid #30363f;box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset}
+.screen{border-radius:28px;background:#0e1013;padding:16px 14px 12px;border:1px solid #1c2027;overflow:hidden}
+.statusline{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:12px}
+.mock-title{font-size:17px;font-weight:800;margin-bottom:12px}
+.mock-title span{color:var(--accent)}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.mock-stat{background:#171a1f;border:1px solid #242a32;border-radius:11px;padding:8px 9px}
+.mock-stat b{display:block;font-size:15px;font-weight:800}
+.mock-stat i{font-style:normal;font-size:10px;color:var(--dim)}
+.mock-card{background:#171a1f;border:1px solid #242a32;border-radius:13px;padding:11px;margin-bottom:9px}
+.mock-card h4{margin:0 0 8px;font-size:12px;display:flex;justify-content:space-between;color:#dfe4ea}
+.mock-card h4 em{font-style:normal;color:var(--dim);font-weight:400;font-size:10px}
+.mbar{height:6px;border-radius:999px;background:#242a32;overflow:hidden;margin:4px 0 8px}
+.mbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.mbar.g i{background:var(--accent2)}
+.mbar.b i{background:var(--blue)}
+.mline{display:flex;justify-content:space-between;font-size:10.5px;color:#b9c0ca}
+.mrow{display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px dashed #242a32}
+.mrow:last-child{border-bottom:0}
+.tag{font-size:10px;padding:1px 6px;border-radius:5px;background:#232830;color:var(--dim)}
+.float{position:absolute;display:flex;align-items:center;gap:8px;background:#1a1f26;
+  border:1px solid #2c333d;border-radius:12px;padding:9px 13px;font-size:12px;color:#dfe4ea;
+  box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.float.f1{right:0;top:56px}
+.float.f2{left:-6px;bottom:64px}
+.float svg{width:15px;height:15px;stroke:var(--accent2)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(19,22,27,.6)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:26px;padding-bottom:26px}
+.strip .item{padding:0 18px;border-left:1px solid var(--line)}
+.strip .item:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-size:24px;font-weight:800;letter-spacing:.2px}
+.strip i{font-style:normal;font-size:13px;color:var(--dim)}
+.block{padding:76px 0}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:34px;line-height:1.25;margin:0 0 12px;letter-spacing:-.3px}
+.sub{color:var(--dim);max-width:640px;margin:0 0 36px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s}
+.fcard:hover{transform:translateY(-3px);border-color:#343b45}
+.fcard svg{width:26px;height:26px;stroke:var(--accent);margin-bottom:14px}
+.fcard h3{margin:0 0 6px;font-size:16px}
+.fcard p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;right:18px;top:14px;
+  font-size:28px;font-weight:800;color:#2a3038}
+.step h3{margin:0 0 8px;font-size:15px;padding-right:44px}
+.step p{margin:0;color:var(--dim);font-size:13px;line-height:1.7}
+.note{margin-top:18px;color:var(--dim);font-size:13px;background:var(--panel);border:1px dashed var(--line);
+  border-radius:12px;padding:14px 18px}
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--dim)}
+details[open] summary::after{content:"−"}
+details p{color:var(--dim);font-size:13.5px;margin:10px 0 0}
+.final{margin:20px 0 70px}
+.final .box{background:linear-gradient(135deg,rgba(255,122,69,.16),rgba(90,169,255,.10));
+  border:1px solid rgba(255,122,69,.28);border-radius:24px;padding:44px;text-align:center}
+.final h2{margin-bottom:8px}
+.final p{color:var(--dim);margin:0 0 22px}
+.final .actions{justify-content:center;margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  h1{font-size:40px}
+  .features,.steps{grid-template-columns:1fr 1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr;gap:20px 0}
+  .strip .item:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:620px){
+  .navlinks{display:none}
+  h1{font-size:33px}
+  .hero{padding:44px 0 26px}
+  .features,.steps{grid-template-columns:1fr}
+  .block{padding:56px 0}
+  h2{font-size:26px}
+  .phone{width:290px}
+  .float.f1{right:-6px;top:40px}
+  .float.f2{left:-10px;bottom:40px}
+  .final .box{padding:28px 20px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="健身日志助手 首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6"/>
+      </svg>
+      <span>健身日志助手<br><small>TDEE · 饮食 · 训练</small></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#features">功能</a>
+      <a href="#steps">使用步骤</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="cta" href="app.html">立即使用</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge"><span class="dot"></span>免登录 · 免安装 · 双击即用</div>
+      <h1>算出该吃多少，<br>记下练了多少，<br>看见<em>热量缺口</em>。</h1>
+      <p class="lead">健身日志助手面向所有健身训练者：先按身高、体重、年龄和活动量算出 <b>TDEE</b>，再按减脂或增肌给出蛋白质、碳水、脂肪和膳食纤维的克数；吃了什么、练了什么各记一笔，当天的<b>热量缺口</b>自动算出来，还能记录体重变化。</p>
+      <div class="actions">
+        <a class="btn primary" href="app.html">开始记录</a>
+        <a class="btn ghost" href="app.html" target="_blank" rel="noopener">在线试用</a>
+      </div>
+      <div class="meta">
+        <span>单个 HTML 文件</span>
+        <span>数据保存在本机浏览器</span>
+        <span>手机电脑都能用</span>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="phone">
+        <div class="screen">
+          <div class="statusline"><span>9:41</span><span>今日</span></div>
+          <div class="mock-title">今日热量缺口 <span>+2270</span></div>
+          <div class="mock-grid">
+            <div class="mock-stat"><b>+2270</b><i>缺口 kcal</i></div>
+            <div class="mock-stat"><b>2492</b><i>TDEE</i></div>
+            <div class="mock-stat"><b>450</b><i>摄入 kcal</i></div>
+          </div>
+          <div class="mock-card">
+            <h4>饮食方案 <em>减脂</em></h4>
+            <div class="mline"><span>蛋白质</span><span>130 / 130 g</span></div>
+            <div class="mbar g"><i style="width:100%"></i></div>
+            <div class="mline"><span>碳水</span><span>252 / 252 g</span></div>
+            <div class="mbar b"><i style="width:100%"></i></div>
+            <div class="mline"><span>脂肪</span><span>52 / 52 g</span></div>
+            <div class="mbar"><i style="width:100%"></i></div>
+          </div>
+          <div class="mock-card">
+            <h4>最近训练 <em>消耗</em></h4>
+            <div class="mrow"><span>力量训练 · 60 分钟</span><span class="tag">228 kcal</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 13l5 5 11-11"/></svg>
+        数据保存在本机
+      </div>
+      <div class="float f2">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-5 4 3 4-7"/></svg>
+        热量缺口自动算
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="item"><b>TDEE</b><i>自动算每日消耗</i></div>
+    <div class="item"><b>8 个</b><i>常见训练 MET 估算</i></div>
+    <div class="item"><b>0 元</b><i>无需服务器与数据库</i></div>
+    <div class="item"><b>1 个文件</b><i>双击打开即用</i></div>
+  </div>
+</div>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="kicker">Features</div>
+    <h2>练得清楚，吃得明白</h2>
+    <p class="sub">功能围绕四件事：算消耗、定饮食、记训练、看缺口。没有登录和复杂配置，打开就能用。</p>
+    <div class="features">
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg>
+        <h3>TDEE 与饮食方案</h3>
+        <p>输入性别、年龄、身高、体重和活动量，用 Mifflin-St Jeor 公式估算 TDEE，再按减脂 −20%、增肌 +10% 给出蛋白质、碳水、脂肪和膳食纤维的建议克数。</p>
+      </div>
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 18V9M9 18V5M14 18v-7M19 18v-4"/></svg>
+        <h3>饮食记录</h3>
+        <p>记下每餐吃了什么、多少大卡，当天的饮食列表可以随时删除，摄入总量自动汇总到热量小结。</p>
+      </div>
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 9v6M6 7v10M9 10v4M15 10v4M18 7v10M21 9v6"/></svg>
+        <h3>训练消耗估算</h3>
+        <p>内置力量训练、快走、慢跑、骑行、游泳、跳绳、HIIT、瑜伽 8 个常见项目，MET 值取自《2024 成人身体活动 MET 汇编》，填时长即可估算消耗。</p>
+      </div>
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+        <h3>每日热量缺口</h3>
+        <p>小结区把 TDEE、饮食摄入、训练消耗放在一起算：缺口 = TDEE + 训练消耗 − 饮食摄入，为正代表当天吃得比消耗少，减脂期一眼看清。</p>
+      </div>
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l4-5 4 3 4-7"/></svg>
+        <h3>体重记录与趋势</h3>
+        <p>按日期保存体重，同一天重复记录会覆盖，记录两天以上自动显示变化量，不被单日数字吓到。</p>
+      </div>
+      <div class="fcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>本地保存，免登录</h3>
+        <p>数据保存在浏览器 localStorage，不上传服务器，不需要注册账号。刷新页面记录不丢，适合课程作业和个人自用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Steps</div>
+    <h2>三步开始使用</h2>
+    <p class="sub">不用安装 Node、不用配数据库，把文件夹放到电脑上，双击 index.html 就能打开。</p>
+    <div class="steps">
+      <div class="step">
+        <h3>填写身体信息</h3>
+        <p>在“我的数据”页选择性别、填写年龄、身高、体重和日常活动量，选择减脂、维持或增肌目标，点击计算得到每日热量方案。</p>
+      </div>
+      <div class="step">
+        <h3>记录饮食与训练</h3>
+        <p>切到“今日记录”页，添加食物名称和热量；再选择训练项目、填写分钟数，系统自动估算训练消耗。</p>
+      </div>
+      <div class="step">
+        <h3>查看缺口与体重</h3>
+        <p>小结区自动显示今日热量缺口；在“体重记录”页按日期保存体重，查看近期变化趋势。</p>
+      </div>
+    </div>
+    <div class="note">提示：整个文件夹也可以上传到 GitHub，用 GitHub Pages 直接托管；手机浏览器打开后可“添加到主屏幕”，像 App 一样使用。</div>
+  </div>
+</section>
+
+<section class="block" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>几个常见问题</h2>
+    <div class="faq">
+      <details open>
+        <summary>本地怎么运行？</summary>
+        <p>双击 index.html，用 Chrome 或 Edge 打开即可，不需要安装任何软件。进入页面后点“开始记录”使用应用本体 app.html。</p>
+      </details>
+      <details>
+        <summary>数据存在哪里？会上传吗？</summary>
+        <p>数据保存在本机浏览器的 localStorage 中，不会上传到任何服务器。清理浏览器缓存或站点数据会导致记录丢失，更换浏览器也不互通，重要记录建议自行截图备份。</p>
+      </details>
+      <details>
+        <summary>手机上能用吗？</summary>
+        <p>能。页面按手机屏幕自适应，手机浏览器打开即可使用，也可以通过浏览器菜单“添加到主屏幕”，之后像普通 App 一样从桌面打开。</p>
+      </details>
+      <details>
+        <summary>和完整版有什么区别？</summary>
+        <p>本作品去掉了账号登录、云端同步和训练做组容量记录，只保留 TDEE 计算、饮食记录、训练消耗、热量缺口和体重记录，适合课程结课作业和个人日常使用；完整版支持多设备登录同步与更完整的训练记录。</p>
+      </details>
+      <details>
+        <summary>在线版和本地版数据互通吗？</summary>
+        <p>不互通。在线试用地址的数据保存在在线页面所在浏览器，本地文件夹版本保存在本机浏览器，两者各自独立。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>先算清楚，再开始记</h2>
+      <p>不用等计划完美。填一次身高体重，记一周饮食和训练，你就知道自己每天到底缺多少。</p>
+      <div class="actions">
+        <a class="btn primary" href="app.html">算我的 TDEE</a>
+        <a class="btn ghost" href="#steps">查看使用步骤</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>健身日志助手 · 低代码开发实践结课作品</div>
+    <div>原生 HTML / CSS / JavaScript · 数据仅保存在本机浏览器</div>
+  </div>
+</footer>
+</body>
+</html>
