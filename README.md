@@ -6,10 +6,11 @@
 
 ## 在线访问
 
-- Vercel 在线版：https://fitness-log-assistant.vercel.app
+- 在线访问（推荐）：https://zhoujinbo05.zhjib.us.ci
 - GitHub 仓库：https://github.com/zhjib/fitness-log-assistant
+- 备用镜像（GitHub Pages）：https://zhjib.github.io/fitness-log-assistant/
 
-> 提示：`*.vercel.app` 域名在部分国内网络下可能需要代理才能打开；GitHub 仓库可正常访问。
+> 提示：原 `fitness-log-assistant.vercel.app` 域名在部分国内网络下无法直接打开，请使用上面的自定义域名访问。
 
 ## 本地运行
 
@@ -56,7 +57,7 @@ fitness-log-assistant/
 - 浅色 / 深色双主题：首次访问跟随系统外观，点击右上角按钮手动切换，偏好以 `fla_theme` 保存在 localStorage，落地页与应用共用、多标签页实时同步；
 - 图表与人体恢复图使用原生 SVG 手绘并适配深色模式，离线可用；
 - 响应式布局，手机和电脑浏览器均可使用；
-- 部署：GitHub 仓库 + Vercel 静态托管，推送 main 分支自动重新部署。
+- 部署：GitHub 仓库 + Vercel 静态托管，推送 main 分支自动重新部署；已绑定自定义域名 https://zhoujinbo05.zhjib.us.ci 。
 
 ## 说明
 
